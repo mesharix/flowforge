@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge — Reset password</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>" />
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor"/></svg>
+        </div>
+        <span class="auth-title">Flowforge</span>
+      </div>
+
+      <h1 class="auth-heading" id="title">Reset your password</h1>
+      <p class="auth-sub" id="sub">Enter the email you signed up with and we'll send you a reset link.</p>
+
+      <form id="forgotForm" class="auth-form">
+        <label class="auth-label" id="lblEmail">Email</label>
+        <input class="auth-input" type="email" id="email" required autocomplete="email" />
+        <div class="auth-error" id="error"></div>
+        <div class="auth-success" id="success"></div>
+        <button class="auth-submit" type="submit" id="submitBtn">Send reset link</button>
+      </form>
+
+      <p class="auth-switch">
+        <a href="/login.html" id="backLink">Back to sign in</a>
+      </p>
+    </div>
+
+    <script src="shared.js?v=20"></script>
+    <script>
+      const T = FF.lang === "ar"
+        ? {
+            title: "إعادة تعيين كلمة المرور",
+            sub: "أدخل بريدك المسجَّل وسنرسل لك رابط إعادة التعيين.",
+            email: "البريد الإلكتروني",
+            submit: "أرسل رابط الإعادة",
+            back: "العودة إلى تسجيل الدخول",
+            sent: "إذا كان البريد مسجّلًا لدينا، أرسلنا لك رابط الإعادة. تحقّق من صندوق الوارد.",
+            stub: "إذا كان البريد مسجّلًا، أنشأنا رابط إعادة وحفظناه كإشعار داخل التطبيق — سجّل الدخول وستجده في جرس الإشعارات. (إرسال البريد لم يُفعّل بعد على الخادم.)",
+          }
+        : {
+            title: "Reset your password",
+            sub: "Enter the email you signed up with and we'll send you a reset link.",
+            email: "Email",
+            submit: "Send reset link",
+            back: "Back to sign in",
+            sent: "If that email is on file, we just sent a reset link. Check your inbox.",
+            stub: "If that email is on file, we created a reset link and stored it as an in-app notification — sign in and you'll find it in the bell. (Email delivery isn't configured on this server yet.)",
+          };
+      document.documentElement.lang = FF.lang;
+      document.documentElement.dir = FF.lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("title").textContent = T.title;
+      document.getElementById("sub").textContent = T.sub;
+      document.getElementById("lblEmail").textContent = T.email;
+      document.getElementById("submitBtn").textContent = T.submit;
+      document.getElementById("backLink").textContent = T.back;
+
+      document.getElementById("forgotForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        document.getElementById("error").textContent = "";
+        document.getElementById("success").textContent = "";
+        try {
+          const r = await FF.api("/api/forgot-password", { method: "POST", body: { email: document.getElementById("email").value } });
+          // Honest UX: when email delivery isn't configured on the server, we surface
+          // the in-app-notification fallback instead of pretending mail was sent.
+          document.getElementById("success").textContent = r?.delivered === false ? T.stub : T.sent;
+        } catch (err) {
+          document.getElementById("error").textContent = err.message;
+        }
+      });
+    </script>
+  </body>
+</html>

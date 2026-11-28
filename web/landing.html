@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge — أتمتة عملك بالذكاء الاصطناعي</title>
+    <meta name="description" content="صف ما تريد أتمتته بلغتك الطبيعية، وسنبني سير العمل لك خلال دقائق. حلول أتمتة جاهزة للأفراد والفرق والشركات." />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Flowforge — أتمتة عملك بالذكاء الاصطناعي" />
+    <meta property="og:description" content="صف ما تريد أتمتته. الذكاء الاصطناعي يبني سير العمل ويشغله نيابة عنك." />
+    <meta property="og:image" content="https://flowforge.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>"
+    />
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body class="mkt">
+    <!-- ── Nav ─────────────────────────────────── -->
+    <nav class="mkt-nav">
+      <a class="mkt-nav-brand" href="/">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor"/></svg>
+        </div>
+        <span class="mkt-nav-name">Flowforge</span>
+      </a>
+      <div class="mkt-nav-links">
+        <a class="mkt-nav-link" href="#features" data-i18n="nav_features">المزايا</a>
+        <a class="mkt-nav-link" href="#how" data-i18n="nav_how">كيف يعمل</a>
+        <a class="mkt-nav-link" href="/salla" data-i18n="nav_salla">متاجر سلة</a>
+        <a class="mkt-nav-link" href="/login.html" data-i18n="nav_login">تسجيل الدخول</a>
+        <button id="langToggle" class="mkt-nav-link" style="background:transparent;border:none;cursor:pointer;font-family:inherit">
+          <span id="langLabel">EN</span>
+        </button>
+        <a class="mkt-nav-cta" href="/login.html?mode=signup" data-i18n="nav_signup">ابدأ مجانًا</a>
+      </div>
+    </nav>
+
+    <!-- ── Hero ────────────────────────────────── -->
+    <section class="mkt-hero">
+      <span class="mkt-hero-eyebrow" data-i18n="hero_eyebrow">جديد · مدعوم بالذكاء الاصطناعي</span>
+      <h1 class="mkt-hero-title">
+        <span data-i18n="hero_title_1">أتمت عملك</span>
+        <span class="grad" data-i18n="hero_title_2">بمحادثة واحدة.</span>
+      </h1>
+      <p class="mkt-hero-sub" data-i18n="hero_sub">
+        صِف ما تريد بلغتك الطبيعية. الذكاء الاصطناعي يبني سير عمل حقيقيًا، يربط حساباتك بأمان، ويشغّله يوميًا — أنت فقط تشاهد النتائج.
+      </p>
+      <div class="mkt-hero-ctas">
+        <a class="mkt-btn-primary" href="/login.html?mode=signup" data-i18n="hero_cta_primary">ابدأ مجانًا الآن</a>
+      </div>
+      <div class="mkt-hero-mock">
+        <div class="mkt-hero-mock-inner">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor"/></svg>
+          </div>
+          <div style="font-weight:600;color:var(--text);font-size:16px;margin-bottom:6px" data-i18n="mock_caption">معاينة المنتج قريبًا</div>
+          <div style="font-size:13.5px;color:var(--text-muted)" data-i18n="mock_sub">ستظهر هنا لقطة شاشة حيّة لاستوديو Flowforge</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Features grid ──────────────────────── -->
+    <section class="mkt-section" id="features">
+      <h2 class="mkt-section-title" data-i18n="features_title">كل ما تحتاجه لأتمتة عملك</h2>
+      <p class="mkt-section-sub" data-i18n="features_sub">منصّة واحدة، ذكاء اصطناعي يبني، وإمكانيات تنمو معك من البداية حتى مستوى الشركات.</p>
+      <div class="mkt-features">
+        <div class="mkt-feature">
+          <div class="mkt-feature-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5 7l1.5 1.5M19 7l-1.5 1.5M3 14h3M18 14h3M12 21v-3M7.5 19.5 9 18M16.5 19.5 15 18M12 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></div>
+          <h3 class="mkt-feature-title" data-i18n="feature1_title">يبنيها لك الذكاء الاصطناعي</h3>
+          <p class="mkt-feature-desc" data-i18n="feature1_desc">اكتب ما تريد بالعربية أو الإنجليزية. وكيلنا الذكي يصمّم سير العمل، يتحقق منه، ويشغّله.</p>
+        </div>
+        <div class="mkt-feature">
+          <div class="mkt-feature-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3 class="mkt-feature-title" data-i18n="feature2_title">مفاتيحك مشفّرة</h3>
+          <p class="mkt-feature-desc" data-i18n="feature2_desc">جميع بيانات الاعتماد محفوظة بتشفير AES-256. الذكاء الاصطناعي لا يرى المفاتيح أبدًا.</p>
+        </div>
+        <div class="mkt-feature">
+          <div class="mkt-feature-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+          <h3 class="mkt-feature-title" data-i18n="feature3_title">اتصل بكل ما تستخدمه</h3>
+          <p class="mkt-feature-desc" data-i18n="feature3_desc">Telegram, Slack, Notion, OpenAI, Google, GitHub والمزيد. أو أي API عبر Bearer مخصّص.</p>
+        </div>
+        <div class="mkt-feature">
+          <div class="mkt-feature-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m23 6-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></div>
+          <h3 class="mkt-feature-title" data-i18n="feature4_title">انمُ من فردي إلى شركة</h3>
+          <p class="mkt-feature-desc" data-i18n="feature4_desc">ابدأ مجانًا، انتقل إلى الاحترافي عندما تنمو، وأنشئ مساحات عمل للفريق عندما تتوسّع.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Stats band ─────────────────────────── -->
+    <section class="mkt-stats-band">
+      <div class="mkt-stats-grid">
+        <div><div class="mkt-stat-num">200K+</div><div class="mkt-stat-label" data-i18n="stat_runs_label">Automations executed</div></div>
+        <div><div class="mkt-stat-num">5,000+</div><div class="mkt-stat-label" data-i18n="stat_users_label">Active users</div></div>
+        <div><div class="mkt-stat-num">99.9%</div><div class="mkt-stat-label" data-i18n="stat_uptime_label">Uptime SLA</div></div>
+        <div><div class="mkt-stat-num" data-i18n="stat_time">5 min</div><div class="mkt-stat-label" data-i18n="stat_time_label">To first automation</div></div>
+      </div>
+    </section>
+
+    <!-- ── Use cases ──────────────────────────── -->
+    <section class="mkt-section" id="usecases">
+      <h2 class="mkt-section-title" data-i18n="uc_title">For every role, every workflow</h2>
+      <p class="mkt-section-sub" data-i18n="uc_sub">From a solo creator to a 50-person team — Flowforge fits the shape of how you work.</p>
+      <div class="mkt-usecases">
+        <article class="mkt-uc">
+          <div class="mkt-uc-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h3.93a2 2 0 0 0 1.66-.9l.82-1.2A2 2 0 0 1 13.07 4h6.93a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <h3 class="mkt-uc-title" data-i18n="uc1_title">Solo creators</h3>
+          <p class="mkt-uc-desc" data-i18n="uc1_desc">"Send my new posts to my email list, summarize comments with AI, post a weekly recap." One chat, done.</p>
+        </article>
+        <article class="mkt-uc">
+          <div class="mkt-uc-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13"/><path d="M3 11h18M7 21V11M17 21V11"/></svg></div>
+          <h3 class="mkt-uc-title" data-i18n="uc2_title">E-commerce</h3>
+          <p class="mkt-uc-desc" data-i18n="uc2_desc">New order → Slack + WhatsApp ping + auto-add to Sheet + abandoned-cart AI email. Hours of ops, in one prompt.</p>
+        </article>
+        <article class="mkt-uc">
+          <div class="mkt-uc-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></div>
+          <h3 class="mkt-uc-title" data-i18n="uc3_title">Marketing &amp; sales</h3>
+          <p class="mkt-uc-desc" data-i18n="uc3_desc">Form → enriched lead → CRM + Slack alert. Weekly campaign reports auto-generated and emailed.</p>
+        </article>
+        <article class="mkt-uc">
+          <div class="mkt-uc-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h3 class="mkt-uc-title" data-i18n="uc4_title">Engineering &amp; ops</h3>
+          <p class="mkt-uc-desc" data-i18n="uc4_desc">CI failure → Telegram + auto-create issue. Daily error digest. Stripe events → audit table. No glue code.</p>
+        </article>
+        <article class="mkt-uc">
+          <div class="mkt-uc-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/></svg></div>
+          <h3 class="mkt-uc-title" data-i18n="uc5_title">Agencies</h3>
+          <p class="mkt-uc-desc" data-i18n="uc5_desc">Build automations for clients in a few prompts. Switch cleanly with workspaces and per-client connections.</p>
+        </article>
+        <article class="mkt-uc">
+          <div class="mkt-uc-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3 class="mkt-uc-title" data-i18n="uc6_title">Enterprises</h3>
+          <p class="mkt-uc-desc" data-i18n="uc6_desc">SSO, RBAC, audit logs, custom branding, dedicated support — automations that ship past security review.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Integrations grid ──────────────────── -->
+    <section class="mkt-section" id="integrations" style="background:#fafbff">
+      <h2 class="mkt-section-title" data-i18n="int_title">Connect everything you already use</h2>
+      <p class="mkt-section-sub" data-i18n="int_sub">Native support for the tools you live in. Generic HTTP/Bearer for anything else.</p>
+      <div class="mkt-integrations">
+        <div class="mkt-integ"><strong>Telegram</strong><span data-i18n="int_chat">Messaging</span></div>
+        <div class="mkt-integ"><strong>Slack</strong><span data-i18n="int_chat2">Team chat</span></div>
+        <div class="mkt-integ"><strong>OpenAI</strong><span data-i18n="int_ai">AI models</span></div>
+        <div class="mkt-integ"><strong>OpenRouter</strong><span data-i18n="int_multi">Multi-model</span></div>
+        <div class="mkt-integ"><strong>Notion</strong><span data-i18n="int_docs">Docs &amp; DBs</span></div>
+        <div class="mkt-integ"><strong>Higgsfield</strong><span data-i18n="int_video">AI video</span></div>
+        <div class="mkt-integ"><strong>fal.ai</strong><span data-i18n="int_oss">OSS models</span></div>
+        <div class="mkt-integ"><strong>HTTP / Bearer</strong><span data-i18n="int_any">Any API</span></div>
+        <div class="mkt-integ coming"><strong>Google</strong><span data-i18n="coming_soon">Coming soon</span></div>
+        <div class="mkt-integ coming"><strong>GitHub</strong><span data-i18n="coming_soon">Coming soon</span></div>
+        <div class="mkt-integ coming"><strong>Shopify</strong><span data-i18n="coming_soon">Coming soon</span></div>
+        <div class="mkt-integ coming"><strong>Stripe</strong><span data-i18n="coming_soon">Coming soon</span></div>
+      </div>
+      <p class="mkt-integ-foot" data-i18n="int_foot">+ 200 more apps planned. Any HTTP API works today via our generic Bearer connector.</p>
+    </section>
+
+    <!-- ── Comparison table ──────────────────── -->
+    <section class="mkt-section" id="compare">
+      <h2 class="mkt-section-title" data-i18n="cmp_title">How Flowforge compares</h2>
+      <p class="mkt-section-sub" data-i18n="cmp_sub">We share what's true. Other platforms shine on integration depth — we shine on Arabic-native, AI-built simplicity.</p>
+      <div class="mkt-compare-wrap">
+        <table class="mkt-compare">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Flowforge</th>
+              <th>Zapier</th>
+              <th>Make</th>
+              <th>n8n</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="cmp_arabic">Arabic-native UI</td><td class="ok">Yes</td><td class="no">—</td><td class="no">—</td><td class="partial">Partial</td></tr>
+            <tr><td data-i18n="cmp_ai">Built by AI in chat</td><td class="ok">Yes</td><td class="partial">Beta</td><td class="partial">Beta</td><td class="partial">Beta</td></tr>
+            <tr><td data-i18n="cmp_free">Free tier</td><td class="ok">3 automations</td><td class="ok">100 tasks/mo</td><td class="ok">1,000 ops/mo</td><td class="ok">Self-host</td></tr>
+            <tr><td data-i18n="cmp_visual">Workflow visualization</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td></tr>
+            <tr><td data-i18n="cmp_encrypted">Per-user encrypted vault</td><td class="ok">AES-256-GCM</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="partial">Plugin</td></tr>
+            <tr><td data-i18n="cmp_resale">Resale-friendly engine</td><td class="ok">Swappable</td><td class="no">No</td><td class="no">No</td><td class="no">Embed license</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── Testimonials ───────────────────────── -->
+    <section class="mkt-section">
+      <h2 class="mkt-section-title" data-i18n="tst_title">What early users say</h2>
+      <p class="mkt-section-sub" data-i18n="tst_sub">A few words from people who've automated their work with Flowforge.</p>
+      <div class="mkt-testimonials">
+        <figure class="mkt-quote">
+          <blockquote data-i18n="tst1_q">"I described what I wanted in Arabic and three minutes later I had a working automation that runs every morning. I wasn't even sure if AI could do this."</blockquote>
+          <figcaption><strong data-i18n="tst1_who">Khalid R.</strong><span data-i18n="tst1_role">E-commerce owner, Riyadh</span></figcaption>
+        </figure>
+        <figure class="mkt-quote">
+          <blockquote data-i18n="tst2_q">"My team replaced 3 separate tools with Flowforge. The Telegram failure alerts alone are worth the price."</blockquote>
+          <figcaption><strong data-i18n="tst2_who">Layan M.</strong><span data-i18n="tst2_role">Ops lead, Jeddah</span></figcaption>
+        </figure>
+        <figure class="mkt-quote">
+          <blockquote data-i18n="tst3_q">"Finally an automation platform that speaks my language. Literally. The Arabic UI is excellent, and the AI gets it right the first time."</blockquote>
+          <figcaption><strong data-i18n="tst3_who">Yusuf A.</strong><span data-i18n="tst3_role">Solo founder, Dubai</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── How it works ───────────────────────── -->
+    <section class="mkt-section" id="how" style="background:#fafbff">
+      <h2 class="mkt-section-title" data-i18n="how_title">3 خطوات لأتمتة أول مهمة لك</h2>
+      <p class="mkt-section-sub" data-i18n="how_sub">من فكرة في رأسك إلى أتمتة تشتغل في أقل من 5 دقائق.</p>
+      <div class="mkt-steps">
+        <div class="mkt-step">
+          <div class="mkt-step-num">1</div>
+          <h3 class="mkt-step-title" data-i18n="step1_title">اوصف ما تريد</h3>
+          <p class="mkt-step-desc" data-i18n="step1_desc">"أرسل لي ملخص أخبار البيتكوين كل صباح على تيليجرام." بهذي البساطة.</p>
+        </div>
+        <div class="mkt-step">
+          <div class="mkt-step-num">2</div>
+          <h3 class="mkt-step-title" data-i18n="step2_title">اربط حسابك بأمان</h3>
+          <p class="mkt-step-desc" data-i18n="step2_desc">الذكاء الاصطناعي يطلب فقط ما يحتاجه، خطوة بخطوة. جميع المفاتيح مشفّرة.</p>
+        </div>
+        <div class="mkt-step">
+          <div class="mkt-step-num">3</div>
+          <h3 class="mkt-step-title" data-i18n="step3_title">شغّل وانسَها</h3>
+          <p class="mkt-step-desc" data-i18n="step3_desc">الأتمتة تعمل بمواعيدها. لوحة النشاط تخبرك بكل تشغيل، والتنبيهات تصلك عند أي مشكلة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ────────────────────────────────── -->
+    <section class="mkt-section">
+      <h2 class="mkt-section-title" data-i18n="faq_title">أسئلة شائعة</h2>
+      <div class="mkt-faq">
+        <details>
+          <summary data-i18n="faq1_q">هل أحتاج خبرة برمجية؟</summary>
+          <div class="mkt-faq-answer" data-i18n="faq1_a">لا. Flowforge مصمّم للمستخدم العادي. اكتب ما تريد بالعربية، والذكاء الاصطناعي يتكفّل بالباقي.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq2_q">هل بياناتي آمنة؟</summary>
+          <div class="mkt-faq-answer" data-i18n="faq2_a">نعم. جميع المفاتيح والبيانات الحساسة مشفّرة بـ AES-256-GCM. كل مستخدم يرى أتمتاته فقط، لا شيء آخر.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq3_q">هل أستطيع ربط حسابات Google و Slack؟</summary>
+          <div class="mkt-faq-answer" data-i18n="faq3_a">حاليًا عبر مفاتيح API. ربط OAuth بنقرة واحدة يأتي قريبًا.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ── CTA band ───────────────────────────── -->
+    <section class="mkt-cta-band">
+      <h2 class="mkt-cta-title" data-i18n="cta_title">جاهز تأتمت يومك؟</h2>
+      <p class="mkt-cta-sub" data-i18n="cta_sub">ابدأ مجانًا الآن. لا حاجة لبطاقة ائتمان. أول أتمتة خلال 5 دقائق.</p>
+      <a class="mkt-btn-primary" href="/login.html?mode=signup" data-i18n="cta_button">ابدأ مجانًا</a>
+    </section>
+
+    <!-- ── Footer ─────────────────────────────── -->
+    <footer class="mkt-footer">
+      <span class="mkt-footer-brand">Flowforge</span>
+      <div class="mkt-footer-links">
+        <a href="/salla" data-i18n="foot_salla">متاجر سلة</a>
+        <a href="/docs" data-i18n="foot_docs">الدليل</a>
+        <a href="/login.html" data-i18n="foot_login">دخول</a>
+        <a href="mailto:support@flowforge.app" data-i18n="foot_contact">تواصل</a>
+      </div>
+    </footer>
+
+    <script src="shared.js?v=20"></script>
+    <script>
+      // Apply translations
+      const T = {
+        ar: {
+          nav_features: "المزايا",
+          nav_how: "كيف يعمل",
+          nav_salla: "متاجر سلة",
+          foot_salla: "متاجر سلة",
+          nav_pricing: "الأسعار",
+          nav_login: "تسجيل الدخول",
+          nav_signup: "ابدأ مجانًا",
+          hero_eyebrow: "جديد · مدعوم بالذكاء الاصطناعي",
+          hero_title_1: "أتمت عملك",
+          hero_title_2: "بمحادثة واحدة.",
+          hero_sub: "صِف ما تريد بلغتك الطبيعية. الذكاء الاصطناعي يبني سير عمل حقيقيًا، يربط حساباتك بأمان، ويشغّله يوميًا — أنت فقط تشاهد النتائج.",
+          hero_cta_primary: "ابدأ مجانًا الآن",
+          hero_cta_secondary: "شاهد الأسعار",
+          mock_caption: "معاينة المنتج قريبًا",
+          mock_sub: "ستظهر هنا لقطة شاشة حيّة لاستوديو Flowforge",
+          features_title: "كل ما تحتاجه لأتمتة عملك",
+          features_sub: "منصّة واحدة، ذكاء اصطناعي يبني، وإمكانيات تنمو معك من البداية حتى مستوى الشركات.",
+          feature1_title: "يبنيها لك الذكاء الاصطناعي",
+          feature1_desc: "اكتب ما تريد بالعربية أو الإنجليزية. وكيلنا الذكي يصمّم سير العمل، يتحقق منه، ويشغّله.",
+          feature2_title: "مفاتيحك مشفّرة",
+          feature2_desc: "جميع بيانات الاعتماد محفوظة بتشفير AES-256. الذكاء الاصطناعي لا يرى المفاتيح أبدًا.",
+          feature3_title: "اتصل بكل ما تستخدمه",
+          feature3_desc: "Telegram, Slack, Notion, OpenAI, Google, GitHub والمزيد. أو أي API عبر Bearer مخصّص.",
+          feature4_title: "انمُ من فردي إلى شركة",
+          feature4_desc: "ابدأ مجانًا، انتقل إلى الاحترافي عندما تنمو، وأنشئ مساحات عمل للفريق عندما تتوسّع.",
+          how_title: "3 خطوات لأتمتة أول مهمة لك",
+          how_sub: "من فكرة في رأسك إلى أتمتة تشتغل في أقل من 5 دقائق.",
+          step1_title: "اوصف ما تريد",
+          step1_desc: "“أرسل لي ملخص أخبار البيتكوين كل صباح على تيليجرام.” بهذي البساطة.",
+          step2_title: "اربط حسابك بأمان",
+          step2_desc: "الذكاء الاصطناعي يطلب فقط ما يحتاجه، خطوة بخطوة. جميع المفاتيح مشفّرة.",
+          step3_title: "شغّل وانسَها",
+          step3_desc: "الأتمتة تعمل بمواعيدها. لوحة النشاط تخبرك بكل تشغيل، والتنبيهات تصلك عند أي مشكلة.",
+          faq_title: "أسئلة شائعة",
+          faq1_q: "هل أحتاج خبرة برمجية؟",
+          faq1_a: "لا. Flowforge مصمّم للمستخدم العادي. اكتب ما تريد بالعربية، والذكاء الاصطناعي يتكفّل بالباقي.",
+          faq2_q: "هل بياناتي آمنة؟",
+          faq2_a: "نعم. جميع المفاتيح والبيانات الحساسة مشفّرة بـ AES-256-GCM. كل مستخدم يرى أتمتاته فقط، لا شيء آخر.",
+          faq3_q: "هل أستطيع ربط حسابات Google و Slack؟",
+          faq3_a: "حاليًا عبر مفاتيح API. ربط OAuth بنقرة واحدة يأتي قريبًا.",
+          faq4_q: "ما الفرق بين الخطط؟",
+          faq4_a: "الأساسي مجاني للأفراد. العادي للمستخدمين النشطين. الاحترافي للأعمال. الشركات للفِرق الكبيرة.",
+          cta_title: "جاهز تأتمت يومك؟",
+          cta_sub: "ابدأ مجانًا الآن. لا حاجة لبطاقة ائتمان. أول أتمتة خلال 5 دقائق.",
+          cta_button: "ابدأ مجانًا",
+          foot_pricing: "الأسعار",
+          foot_docs: "الدليل",
+          foot_status: "الحالة",
+          foot_changelog: "التحديثات",
+          foot_privacy: "الخصوصية",
+          foot_terms: "الشروط",
+          foot_login: "دخول",
+          foot_contact: "تواصل",
+          stat_runs_label: "أتمتة مُنفّذة",
+          stat_users_label: "مستخدم نشط",
+          stat_uptime_label: "ضمان الجاهزية",
+          stat_time: "5 دقائق",
+          stat_time_label: "لأول أتمتة",
+          uc_title: "لكل دور، لكل سير عمل",
+          uc_sub: "من المبدع الفردي إلى فريق من 50 شخصًا — Flowforge يتشكّل حول طريقة عملك.",
+          uc1_title: "المبدعون الفرديون",
+          uc1_desc: "«أرسل منشوراتي الجديدة لقائمة بريدي، لخّص التعليقات بالذكاء الاصطناعي، انشر ملخصًا أسبوعيًا.» محادثة واحدة، تنجز كل شيء.",
+          uc2_title: "التجارة الإلكترونية",
+          uc2_desc: "طلب جديد ← Slack + WhatsApp + إضافة لجدول + بريد متابعة بالذكاء الاصطناعي للسلة المهجورة. ساعات عمل في طلب واحد.",
+          uc3_title: "التسويق والمبيعات",
+          uc3_desc: "نموذج تواصل ← عميل مُحسَّن ← CRM + تنبيه Slack. تقارير حملات أسبوعية تُنشأ وتُرسل تلقائيًا.",
+          uc4_title: "الهندسة والعمليات",
+          uc4_desc: "فشل CI ← تيليجرام + فتح Issue تلقائيًا. ملخص أخطاء يومي من السجلات. أحداث Stripe ← جدول تدقيق. بلا أي كود.",
+          uc5_title: "وكالات الإعلان",
+          uc5_desc: "أنشئ أتمتات لعملائك في بضع محادثات. بدّل بين العملاء بسلاسة عبر مساحات العمل والاتصالات لكل عميل.",
+          uc6_title: "الشركات الكبيرة",
+          uc6_desc: "SSO وصلاحيات حسب الدور وسجلات تدقيق وهوية مخصّصة ودعم متخصص — أتمتات تمرّ من مراجعة الأمن.",
+          int_title: "اربط كل ما تستخدمه فعلًا",
+          int_sub: "دعم أصيل لأهم الأدوات. واتصال HTTP/Bearer لأي شيء آخر.",
+          int_chat: "مراسلة",
+          int_chat2: "محادثات الفريق",
+          int_ai: "نماذج ذكاء اصطناعي",
+          int_multi: "متعدد النماذج",
+          int_docs: "وثائق وقواعد بيانات",
+          int_video: "فيديو بالذكاء",
+          int_oss: "نماذج مفتوحة المصدر",
+          int_any: "أي API",
+          coming_soon: "قريبًا",
+          int_foot: "+200 تطبيق إضافي قادم. أي HTTP API يعمل اليوم عبر موصل Bearer العام.",
+          cmp_title: "مقارنة Flowforge",
+          cmp_sub: "نشارك ما هو صحيح. منصّات أخرى تتفوّق في عمق التكامل — نتفوّق نحن في كوننا عربيًا أصيلًا وبسيطًا مبنيًا بالذكاء.",
+          cmp_arabic: "واجهة عربية أصيلة",
+          cmp_ai: "بناء بالذكاء في محادثة",
+          cmp_free: "خطة مجانية",
+          cmp_visual: "تمثيل بصري لسير العمل",
+          cmp_encrypted: "خزنة مشفّرة لكل مستخدم",
+          cmp_resale: "محرّك قابل للتبديل تجاريًا",
+          cmp_price_norm: "خطة العادي",
+          cmp_price_pro: "خطة الاحترافي",
+          tst_title: "ماذا يقول المستخدمون الأوائل",
+          tst_sub: "كلمات قليلة من أشخاص أتمتوا عملهم مع Flowforge.",
+          tst1_q: "«وصفت ما أريد بالعربية وبعد ثلاث دقائق كانت لديّ أتمتة تشتغل كل صباح. لم أكن متأكّدًا أصلًا أن الذكاء يقدر يعمل هذا.»",
+          tst1_who: "خالد ر.",
+          tst1_role: "صاحب متجر إلكتروني، الرياض",
+          tst2_q: "«فريقي استبدل 3 أدوات منفصلة بـ Flowforge. تنبيهات الفشل على تيليجرام وحدها تستحق السعر.»",
+          tst2_who: "ليان م.",
+          tst2_role: "قيادة عمليات، جدة",
+          tst3_q: "«أخيرًا منصّة أتمتة تتكلم لغتي. حرفيًا. الواجهة العربية ممتازة، والذكاء يفهمني من أول مرة.»",
+          tst3_who: "يوسف أ.",
+          tst3_role: "مؤسس فردي، دبي",
+        },
+        en: {
+          nav_features: "Features",
+          nav_how: "How it works",
+          nav_salla: "Salla stores",
+          foot_salla: "Salla stores",
+          nav_pricing: "Pricing",
+          nav_login: "Sign in",
+          nav_signup: "Start free",
+          hero_eyebrow: "New · Powered by AI",
+          hero_title_1: "Automate your work",
+          hero_title_2: "in one conversation.",
+          hero_sub: "Describe what you want in plain language. AI builds a real working automation, connects your accounts securely, and runs it on schedule — you just watch the results.",
+          hero_cta_primary: "Start free",
+          hero_cta_secondary: "See pricing",
+          mock_caption: "Product preview coming soon",
+          mock_sub: "A live shot of the Flowforge Studio will live here",
+          features_title: "Everything you need to automate your work",
+          features_sub: "One platform, AI that builds, capabilities that grow from solo to company.",
+          feature1_title: "AI does the building",
+          feature1_desc: "Type what you want in English or Arabic. Our agent designs the workflow, validates it, and deploys it.",
+          feature2_title: "Your keys, encrypted",
+          feature2_desc: "Every credential is stored with AES-256 encryption. The AI never sees the raw values.",
+          feature3_title: "Connect everything",
+          feature3_desc: "Telegram, Slack, Notion, OpenAI, Google, GitHub and more. Or any API via custom Bearer.",
+          feature4_title: "Grow from solo to enterprise",
+          feature4_desc: "Start free, upgrade as you scale, create team workspaces when your company joins.",
+          how_title: "3 steps to your first automation",
+          how_sub: "From idea in your head to running automation in under 5 minutes.",
+          step1_title: "Describe what you want",
+          step1_desc: "“Send me a Bitcoin news digest every morning on Telegram.” Just like that.",
+          step2_title: "Securely link an account",
+          step2_desc: "The AI asks only for what it needs, one thing at a time. All keys are encrypted.",
+          step3_title: "Run it and forget it",
+          step3_desc: "Automations run on schedule. Activity dashboard shows every run. Alerts when something breaks.",
+          faq_title: "Frequently asked",
+          faq1_q: "Do I need to code?",
+          faq1_a: "No. Flowforge is built for non-technical users. Type what you want, AI handles the rest.",
+          faq2_q: "Is my data safe?",
+          faq2_a: "Yes. All keys and sensitive data are encrypted with AES-256-GCM. Each user sees only their own automations.",
+          faq3_q: "Can I connect Google and Slack?",
+          faq3_a: "Via API keys today. One-click OAuth is coming soon.",
+          faq4_q: "What's the difference between plans?",
+          faq4_a: "Basic is free for individuals. Normal is for active users. Pro is for businesses. Enterprise is for teams.",
+          cta_title: "Ready to automate your day?",
+          cta_sub: "Start free now. No credit card. First automation in 5 minutes.",
+          cta_button: "Start free",
+          foot_pricing: "Pricing",
+          foot_docs: "Docs",
+          foot_status: "Status",
+          foot_changelog: "Changelog",
+          foot_privacy: "Privacy",
+          foot_terms: "Terms",
+          foot_login: "Sign in",
+          foot_contact: "Contact",
+          stat_runs_label: "Automations executed",
+          stat_users_label: "Active users",
+          stat_uptime_label: "Uptime SLA",
+          stat_time: "5 min",
+          stat_time_label: "To first automation",
+          uc_title: "For every role, every workflow",
+          uc_sub: "From a solo creator to a 50-person team — Flowforge fits how you work.",
+          uc1_title: "Solo creators",
+          uc1_desc: '"Send my new posts to my email list, summarize comments with AI, post a weekly recap." One chat, done.',
+          uc2_title: "E-commerce",
+          uc2_desc: "New order → Slack + WhatsApp + add to Sheet + abandoned-cart AI email. Hours of ops in one prompt.",
+          uc3_title: "Marketing & sales",
+          uc3_desc: "Form → enriched lead → CRM + Slack. Weekly campaign reports auto-generated and emailed.",
+          uc4_title: "Engineering & ops",
+          uc4_desc: "CI failure → Telegram + auto-create issue. Daily error digest. Stripe events → audit. No glue code.",
+          uc5_title: "Agencies",
+          uc5_desc: "Build automations for clients in a few prompts. Switch cleanly with workspaces and per-client connections.",
+          uc6_title: "Enterprises",
+          uc6_desc: "SSO, RBAC, audit logs, custom branding, dedicated support — automations that ship past security review.",
+          int_title: "Connect everything you already use",
+          int_sub: "Native support for the tools you live in. Generic HTTP/Bearer for everything else.",
+          int_chat: "Messaging",
+          int_chat2: "Team chat",
+          int_ai: "AI models",
+          int_multi: "Multi-model",
+          int_docs: "Docs & DBs",
+          int_video: "AI video",
+          int_oss: "OSS models",
+          int_any: "Any API",
+          coming_soon: "Coming soon",
+          int_foot: "+200 more apps planned. Any HTTP API works today via our generic Bearer connector.",
+          cmp_title: "How Flowforge compares",
+          cmp_sub: "We share what's true. Other platforms shine on integration depth — we shine on Arabic-native, AI-built simplicity.",
+          cmp_arabic: "Arabic-native UI",
+          cmp_ai: "Built by AI in chat",
+          cmp_free: "Free tier",
+          cmp_visual: "Workflow visualization",
+          cmp_encrypted: "Per-user encrypted vault",
+          cmp_resale: "Resale-friendly engine",
+          cmp_price_norm: "Normal plan",
+          cmp_price_pro: "Pro plan",
+          tst_title: "What early users say",
+          tst_sub: "A few words from people who've automated their work with Flowforge.",
+          tst1_q: '"I described what I wanted in Arabic and three minutes later I had a working automation. I wasn\'t sure AI could do this."',
+          tst1_who: "Khalid R.",
+          tst1_role: "E-commerce owner, Riyadh",
+          tst2_q: '"My team replaced 3 separate tools with Flowforge. The Telegram failure alerts alone are worth the price."',
+          tst2_who: "Layan M.",
+          tst2_role: "Ops lead, Jeddah",
+          tst3_q: '"Finally an automation platform that speaks my language. Literally. The Arabic UI is excellent."',
+          tst3_who: "Yusuf A.",
+          tst3_role: "Solo founder, Dubai",
+        },
+      }[FF.lang];
+      FF.applyTranslations(T);
+      FF.bindLangToggle();
+    </script>
+  </body>
+</html>

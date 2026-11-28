@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge لمتاجر سلة — أتمتة الطلبات على واتساب</title>
+    <meta name="description" content="اربط متجرك في سلة وأتمت طلباتك: تنبيه فوري لكل طلب، تأكيد الدفع عند الاستلام، استرجاع السلات المهجورة، وملخص مبيعات يومي — بالعربية وبدون أي خبرة تقنية." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>" />
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body class="mkt">
+    <nav class="mkt-nav">
+      <a class="mkt-nav-brand" href="/">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor"/></svg>
+        </div>
+        <span class="mkt-nav-name">Flowforge</span>
+      </a>
+      <div class="mkt-nav-links">
+        <a class="mkt-nav-link" href="/" data-i18n="nav_home">الرئيسية</a>
+        <a class="mkt-nav-link" href="/login.html" data-i18n="nav_login">تسجيل الدخول</a>
+        <button id="langToggle" class="mkt-nav-link" style="background:transparent;border:none;cursor:pointer;font-family:inherit">
+          <span id="langLabel">EN</span>
+        </button>
+        <a class="mkt-nav-cta" href="/login.html?mode=signup" data-i18n="nav_signup">ابدأ مجانًا</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="mkt-hero" style="padding: 64px 32px 24px">
+      <div class="mkt-early-banner" data-i18n="badge">لمتاجر سلة · مجاني أثناء الوصول المبكر</div>
+      <h1 class="mkt-hero-title" style="font-size:42px" data-i18n="hero_title">أتمِت متجرك في سلة على واتساب</h1>
+      <p class="mkt-hero-sub" data-i18n="hero_sub">تنبيه فوري لكل طلب، تأكيد الدفع عند الاستلام، استرجاع السلات المهجورة، وملخص مبيعاتك اليومي. تصِف ما تريد بالعربية — والذكاء الاصطناعي يبنيه. بدون أي خبرة تقنية.</p>
+      <div class="mkt-hero-ctas">
+        <a class="mkt-btn-primary" href="/login.html?mode=signup" data-i18n="cta_primary">ابدأ مجانًا</a>
+        <a class="mkt-btn-ghost" href="https://wa.me/?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20Flowforge%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B3%D9%84%D8%A9" data-i18n="cta_demo">احجز عرضًا على واتساب</a>
+      </div>
+    </section>
+
+    <!-- The 4 automations, each with a phone mockup -->
+    <section class="mkt-section" style="padding-top:36px">
+      <h2 class="mkt-section-title" data-i18n="auto_title">أربع أتمتات تبيع لك أكثر</h2>
+      <p class="mkt-section-sub" data-i18n="auto_sub">هذه بالضبط الرسائل التي يستلمها عملاؤك أو تستلمها أنت.</p>
+    </section>
+
+    <div class="salla-grid">
+      <!-- 1. Abandoned cart -->
+      <div class="salla-auto">
+        <div class="salla-auto-text">
+          <span class="salla-auto-tag" data-i18n="a1_tag">استرجاع المبيعات</span>
+          <h3 class="salla-auto-h" data-i18n="a1_title">سلة مهجورة ← متابعة على واتساب</h3>
+          <p class="salla-auto-p" data-i18n="a1_desc">العميل ترك سلته؟ يصله تذكير ودّي تلقائيًا — وتسترجع مبيعات كانت ستضيع.</p>
+        </div>
+        <div class="phone-mock">
+          <div class="phone-bubble in"><span class="phone-from">متجرك</span><span data-i18n="a1_msg">أهلًا محمد  لاحظنا أنك تركت"حذاء رياضي مقاس 42" في سلتك. أكمل طلبك خلال ساعة واحصل على شحن مجاني: example.sa/cart</span></div>
+        </div>
+      </div>
+
+      <!-- 2. COD confirm -->
+      <div class="salla-auto reverse">
+        <div class="salla-auto-text">
+          <span class="salla-auto-tag" data-i18n="a2_tag">تقليل الخسائر</span>
+          <h3 class="salla-auto-h" data-i18n="a2_title">تأكيد الدفع عند الاستلام قبل الشحن</h3>
+          <p class="salla-auto-p" data-i18n="a2_desc">قلّل الطلبات الوهمية: كل طلب دفع عند الاستلام يصله طلب تأكيد قبل أن تشحنه.</p>
+        </div>
+        <div class="phone-mock">
+          <div class="phone-bubble in"><span class="phone-from">متجرك</span><span data-i18n="a2_msg">طلبك رقم #1043 (دفع عند الاستلام) بقيمة 220 ريال. للتأكيد ردّ بكلمة"تأكيد" وسنجهّز شحنتك فورًا.</span></div>
+          <div class="phone-bubble out"><span data-i18n="a2_reply">تأكيد </span></div>
+        </div>
+      </div>
+
+      <!-- 3. New order alert -->
+      <div class="salla-auto">
+        <div class="salla-auto-text">
+          <span class="salla-auto-tag" data-i18n="a3_tag">لحظة بلحظة</span>
+          <h3 class="salla-auto-h" data-i18n="a3_title">تنبيه فوري لكل طلب جديد</h3>
+          <p class="salla-auto-p" data-i18n="a3_desc">لا تفوّت طلبًا. تفاصيل كل طلب تصلك على واتساب أو تيليجرام لحظة وصوله.</p>
+        </div>
+        <div class="phone-mock">
+          <div class="phone-bubble in"><span class="phone-from">Flowforge</span><span data-i18n="a3_msg">طلب جديد #1044\nالعميل: سارة العتيبي\nالمنتجات: عطر فاخر ×1، شمعة ×2\nالإجمالي: 365 ريال\nالدفع: مدى</span></div>
+        </div>
+      </div>
+
+      <!-- 4. Daily summary -->
+      <div class="salla-auto reverse">
+        <div class="salla-auto-text">
+          <span class="salla-auto-tag" data-i18n="a4_tag">كل ليلة</span>
+          <h3 class="salla-auto-h" data-i18n="a4_title">ملخص مبيعاتك اليومي</h3>
+          <p class="salla-auto-p" data-i18n="a4_desc">نَم وأنت مطمئن — يصلك كل ليلة ملخص واضح لأداء متجرك اليوم.</p>
+        </div>
+        <div class="phone-mock">
+          <div class="phone-bubble in"><span class="phone-from">Flowforge</span><span data-i18n="a4_msg">ملخص اليوم \nالطلبات: 23\nالإيرادات: 4,200 ريال\nالأكثر مبيعًا: عطر فاخر (9)\nمتوسط الطلب: 182 ريال</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <section class="mkt-section">
+      <h2 class="mkt-section-title" data-i18n="how_title">كيف تبدأ؟ ثلاث خطوات</h2>
+      <div class="mkt-steps">
+        <div class="mkt-step">
+          <div class="mkt-step-num">1</div>
+          <h3 class="mkt-step-title" data-i18n="s1_t">اربط متجر سلة</h3>
+          <p class="mkt-step-desc" data-i18n="s1_d">ربط بنقرة واحدة — بدون أكواد ولا إعدادات معقّدة.</p>
+        </div>
+        <div class="mkt-step">
+          <div class="mkt-step-num">2</div>
+          <h3 class="mkt-step-title" data-i18n="s2_t">اختر أتمتتك</h3>
+          <p class="mkt-step-desc" data-i18n="s2_d">أو صِف ما تريد بالعربية، والذكاء الاصطناعي يبنيه لك.</p>
+        </div>
+        <div class="mkt-step">
+          <div class="mkt-step-num">3</div>
+          <h3 class="mkt-step-title" data-i18n="s3_t">خلصت</h3>
+          <p class="mkt-step-desc" data-i18n="s3_d">تشتغل تلقائيًا 24/7. أنت تبيع، ونحن نتولّى الباقي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="mkt-cta-band">
+      <h2 class="mkt-cta-title" data-i18n="cta_title">جاهز تأتمت متجرك؟</h2>
+      <p class="mkt-cta-sub" data-i18n="cta_sub">مجاني تمامًا أثناء الوصول المبكر. لا حاجة لبطاقة.</p>
+      <a class="mkt-btn-primary" href="/login.html?mode=signup" data-i18n="cta_primary">ابدأ مجانًا</a>
+    </section>
+
+    <footer class="mkt-footer">
+      <span class="mkt-footer-brand">Flowforge</span>
+      <div class="mkt-footer-links">
+        <a href="/" data-i18n="foot_home">الرئيسية</a>
+        <a href="/docs" data-i18n="foot_docs">الدليل</a>
+        <a href="mailto:support@flowforge.app" data-i18n="foot_contact">تواصل</a>
+      </div>
+    </footer>
+
+    <script src="shared.js?v=20"></script>
+    <script>
+      const T = {
+        ar: {
+          nav_home: "الرئيسية", nav_pricing: "الأسعار", nav_login: "تسجيل الدخول", nav_signup: "ابدأ مجانًا",
+          badge: "لمتاجر سلة · مجاني أثناء الوصول المبكر",
+          hero_title: "أتمِت متجرك في سلة على واتساب",
+          hero_sub: "تنبيه فوري لكل طلب، تأكيد الدفع عند الاستلام، استرجاع السلات المهجورة، وملخص مبيعاتك اليومي. تصِف ما تريد بالعربية — والذكاء الاصطناعي يبنيه. بدون أي خبرة تقنية.",
+          cta_primary: "ابدأ مجانًا", cta_demo: "احجز عرضًا على واتساب",
+          auto_title: "أربع أتمتات تبيع لك أكثر", auto_sub: "هذه بالضبط الرسائل التي يستلمها عملاؤك أو تستلمها أنت.",
+          a1_tag: "استرجاع المبيعات", a1_title: "سلة مهجورة ← متابعة على واتساب",
+          a1_desc: "العميل ترك سلته؟ يصله تذكير ودّي تلقائيًا — وتسترجع مبيعات كانت ستضيع.",
+          a1_msg:"أهلًا محمد  لاحظنا أنك تركت \"حذاء رياضي مقاس 42\" في سلتك. أكمل طلبك خلال ساعة واحصل على شحن مجاني: example.sa/cart",
+          a2_tag: "تقليل الخسائر", a2_title: "تأكيد الدفع عند الاستلام قبل الشحن",
+          a2_desc: "قلّل الطلبات الوهمية: كل طلب دفع عند الاستلام يصله طلب تأكيد قبل أن تشحنه.",
+          a2_msg:"طلبك رقم #1043 (دفع عند الاستلام) بقيمة 220 ريال. للتأكيد ردّ بكلمة \"تأكيد\" وسنجهّز شحنتك فورًا.",
+          a2_reply:"تأكيد",
+          a3_tag: "لحظة بلحظة", a3_title: "تنبيه فوري لكل طلب جديد",
+          a3_desc: "لا تفوّت طلبًا. تفاصيل كل طلب تصلك على واتساب أو تيليجرام لحظة وصوله.",
+          a3_msg:"طلب جديد #1044\nالعميل: سارة العتيبي\nالمنتجات: عطر فاخر ×1، شمعة ×2\nالإجمالي: 365 ريال\nالدفع: مدى",
+          a4_tag: "كل ليلة", a4_title: "ملخص مبيعاتك اليومي",
+          a4_desc: "نَم وأنت مطمئن — يصلك كل ليلة ملخص واضح لأداء متجرك اليوم.",
+          a4_msg:"ملخص اليوم\nالطلبات: 23\nالإيرادات: 4,200 ريال\nالأكثر مبيعًا: عطر فاخر (9)\nمتوسط الطلب: 182 ريال",
+          how_title: "كيف تبدأ؟ ثلاث خطوات",
+          s1_t: "اربط متجر سلة", s1_d: "ربط بنقرة واحدة — بدون أكواد ولا إعدادات معقّدة.",
+          s2_t: "اختر أتمتتك", s2_d: "أو صِف ما تريد بالعربية، والذكاء الاصطناعي يبنيه لك.",
+          s3_t: "خلصت", s3_d: "تشتغل تلقائيًا 24/7. أنت تبيع، ونحن نتولّى الباقي.",
+          cta_title: "جاهز تأتمت متجرك؟", cta_sub: "مجاني تمامًا أثناء الوصول المبكر. لا حاجة لبطاقة.",
+          foot_home: "الرئيسية", foot_pricing: "الأسعار", foot_docs: "الدليل", foot_contact: "تواصل",
+        },
+        en: {
+          nav_home: "Home", nav_pricing: "Pricing", nav_login: "Sign in", nav_signup: "Start free",
+          badge: "For Salla stores · free during early access",
+          hero_title: "Automate your Salla store on WhatsApp",
+          hero_sub: "Instant alert on every order, cash-on-delivery confirmation, abandoned-cart recovery, and a daily sales summary. Describe what you want in Arabic — the AI builds it. No technical skills.",
+          cta_primary: "Start free", cta_demo: "Book a demo on WhatsApp",
+          auto_title: "Four automations that sell more for you", auto_sub: "These are the exact messages your customers — or you — receive.",
+          a1_tag: "Recover sales", a1_title: "Abandoned cart → WhatsApp follow-up",
+          a1_desc: "Customer left their cart? They get a friendly reminder automatically — and you recover sales that would've been lost.",
+          a1_msg:"Hi Mohammed, we noticed you left \"Running shoes size 42\" in your cart. Complete your order within an hour and get free shipping: example.sa/cart",
+          a2_tag: "Cut losses", a2_title: "Confirm cash-on-delivery before shipping",
+          a2_desc: "Cut fake orders: every cash-on-delivery order gets a confirmation request before you ship it.",
+          a2_msg:"Your order #1043 (cash on delivery), 220 SAR. To confirm, reply \"confirm\" and we'll prepare your shipment right away.",
+          a2_reply:"Confirm",
+          a3_tag: "Real-time", a3_title: "Instant alert on every new order",
+          a3_desc: "Never miss an order. Every order's details reach you on WhatsApp or Telegram the moment it lands.",
+          a3_msg:"New order #1044\nCustomer: Sara Al-Otaibi\nItems: Luxury perfume ×1, Candle ×2\nTotal: 365 SAR\nPayment: Mada",
+          a4_tag: "Every night", a4_title: "Your daily sales summary",
+          a4_desc: "Sleep easy — every night you get a clear summary of your store's performance today.",
+          a4_msg:"Today's summary\nOrders: 23\nRevenue: 4,200 SAR\nBest seller: Luxury perfume (9)\nAvg order: 182 SAR",
+          how_title: "How to start? Three steps",
+          s1_t: "Connect your Salla store", s1_d: "One-click connect — no code, no complicated setup.",
+          s2_t: "Pick your automation", s2_d: "Or describe what you want in Arabic, and the AI builds it.",
+          s3_t: "Done", s3_d: "It runs automatically 24/7. You sell, we handle the rest.",
+          cta_title: "Ready to automate your store?", cta_sub: "Completely free during early access. No card required.",
+          foot_home: "Home", foot_pricing: "Pricing", foot_docs: "Docs", foot_contact: "Contact",
+        },
+      }[FF.lang];
+      FF.applyTranslations(T);
+      FF.bindLangToggle();
+    </script>
+  </body>
+</html>

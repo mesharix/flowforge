@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge — البدء السريع</title>
+    <meta name="description" content="دليل البدء مع Flowforge: ما هو، كيف يعمل في 3 خطوات، ربط حساباتك بأمان، وأول أتمتة لك خطوة بخطوة." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>"
+    />
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body class="mkt">
+    <nav class="mkt-nav">
+      <a class="mkt-nav-brand" href="/">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor"/></svg>
+        </div>
+        <span class="mkt-nav-name">Flowforge</span>
+      </a>
+      <div class="mkt-nav-links">
+        <a class="mkt-nav-link" href="/#features" data-i18n="nav_features">المزايا</a>
+        <a class="mkt-nav-link" href="/#how" data-i18n="nav_how">كيف يعمل</a>
+        <a class="mkt-nav-link" href="/login.html" data-i18n="nav_login">تسجيل الدخول</a>
+        <button id="langToggle" class="mkt-nav-link" style="background:transparent;border:none;cursor:pointer;font-family:inherit">
+          <span id="langLabel">EN</span>
+        </button>
+        <a class="mkt-nav-cta" href="/login.html?mode=signup" data-i18n="nav_signup">ابدأ مجانًا</a>
+      </div>
+    </nav>
+
+    <section class="mkt-hero" style="padding: 56px 32px 8px">
+      <span class="mkt-hero-eyebrow" data-i18n="dc_eyebrow">دليل البدء</span>
+      <h1 class="mkt-hero-title" style="font-size:40px" data-i18n="dc_title">ابدأ مع Flowforge</h1>
+      <p class="mkt-hero-sub" data-i18n="dc_sub">كل ما تحتاج معرفته لبناء أول أتمتة لك — من الفكرة إلى التشغيل التلقائي.</p>
+      <div class="mkt-hero-ctas">
+        <a class="mkt-btn-primary" href="/app" data-i18n="dc_cta_app">افتح الاستوديو</a>
+        <a class="mkt-btn-ghost" href="/templates" data-i18n="dc_cta_tpl">تصفّح القوالب</a>
+      </div>
+    </section>
+
+    <section class="mkt-section" style="padding-top:16px">
+      <h2 class="mkt-section-title" style="font-size:28px" data-i18n="dc_what_h">ما هو Flowforge؟</h2>
+      <div class="mkt-legal">
+        <p data-i18n="dc_what_p1">Flowforge أداة أتمتة تبنيها بالمحادثة. بدل أن تربط الخطوات يدويًا، تصف ما تريد بلغتك الطبيعية — والذكاء الاصطناعي يبني سير العمل الحقيقي ويشغّله نيابة عنك.</p>
+        <p data-i18n="dc_what_p2">مثال: «كل صباح الساعة ٨، أرسل لي سعر البيتكوين الحالي على تيليجرام.» هذا كل ما تحتاج كتابته. Flowforge يحوّل الجملة إلى أتمتة تعمل بمواعيدها.</p>
+      </div>
+    </section>
+
+    <section class="mkt-section" id="how" style="background:#fafbff">
+      <h2 class="mkt-section-title" data-i18n="dc_how_h">كيف يعمل</h2>
+      <p class="mkt-section-sub" data-i18n="dc_how_sub">ثلاث خطوات من الفكرة إلى أتمتة تعمل تلقائيًا.</p>
+      <div class="mkt-steps">
+        <div class="mkt-step">
+          <div class="mkt-step-num">1</div>
+          <h3 class="mkt-step-title" data-i18n="dc_step1_t">اوصف ما تريد</h3>
+          <p class="mkt-step-desc" data-i18n="dc_step1_d">اكتب طلبك في الاستوديو بالعربية أو الإنجليزية. كن واضحًا في المُحفّز (متى يعمل) والنتيجة (ماذا يحدث).</p>
+        </div>
+        <div class="mkt-step">
+          <div class="mkt-step-num">2</div>
+          <h3 class="mkt-step-title" data-i18n="dc_step2_t">اربط حساباتك</h3>
+          <p class="mkt-step-desc" data-i18n="dc_step2_d">يطلب منك المساعد بيانات اعتماد الخدمات اللازمة فقط، واحدة تلو الأخرى. تُحفظ مشفّرة وتبقى لاستخداماتك القادمة.</p>
+        </div>
+        <div class="mkt-step">
+          <div class="mkt-step-num">3</div>
+          <h3 class="mkt-step-title" data-i18n="dc_step3_t">شغّلها وراقبها</h3>
+          <p class="mkt-step-desc" data-i18n="dc_step3_d">تعمل الأتمتة وفق جدولها. تابع كل تشغيل من لوحة النشاط، وتصلك تنبيهات عند أي خلل.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mkt-section">
+      <h2 class="mkt-section-title" data-i18n="dc_conn_h">ربط حساباتك</h2>
+      <div class="mkt-legal">
+        <p data-i18n="dc_conn_p1">عندما تحتاج أتمتتك خدمة خارجية (مثل تيليجرام أو نموذج ذكاء اصطناعي)، يطلب منك المساعد بيانات الاعتماد المناسبة في وقتها فقط.</p>
+        <p data-i18n="dc_conn_p2">تُشفَّر كل بيانات الاعتماد بـ AES-256-GCM قبل تخزينها، ولا يراها المساعد الذكي بصيغتها الخام أبدًا. تُفك فقط لحظة تشغيل الأتمتة للاتصال بالخدمة.</p>
+        <p data-i18n="dc_conn_p3">يمكنك مراجعة اتصالاتك أو سحب أي منها في أي وقت من صفحة الاتصالات داخل التطبيق.</p>
+      </div>
+    </section>
+
+    <section class="mkt-section" style="background:#fafbff">
+      <h2 class="mkt-section-title" data-i18n="dc_first_h">أول أتمتة لك</h2>
+      <p class="mkt-section-sub" data-i18n="dc_first_sub">مثال عملي: سعر البيتكوين اليومي على تيليجرام.</p>
+      <div class="mkt-steps">
+        <div class="mkt-step">
+          <div class="mkt-step-num">1</div>
+          <h3 class="mkt-step-title" data-i18n="dc_ex1_t">اكتب الطلب</h3>
+          <p class="mkt-step-desc" data-i18n="dc_ex1_d">في الاستوديو، اكتب: «كل يوم الساعة ٩ صباحًا، اجلب سعر البيتكوين الحالي وأرسله لي على تيليجرام.»</p>
+        </div>
+        <div class="mkt-step">
+          <div class="mkt-step-num">2</div>
+          <h3 class="mkt-step-title" data-i18n="dc_ex2_t">اربط تيليجرام</h3>
+          <p class="mkt-step-desc" data-i18n="dc_ex2_d">يطلب منك المساعد توكن بوت تيليجرام ومعرّف المحادثة. تُحفظ هذه القيم مشفّرة.</p>
+        </div>
+        <div class="mkt-step">
+          <div class="mkt-step-num">3</div>
+          <h3 class="mkt-step-title" data-i18n="dc_ex3_t">راجع وفعّل</h3>
+          <p class="mkt-step-desc" data-i18n="dc_ex3_d">يعرض لك Flowforge مخطط الأتمتة: مُحفّز يومي ← جلب السعر ← إرسال رسالة. فعّلها، وستصلك أول رسالة في الموعد التالي.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mkt-section">
+      <h2 class="mkt-section-title" data-i18n="dc_faq_h">أسئلة شائعة</h2>
+      <div class="mkt-faq">
+        <details>
+          <summary data-i18n="dc_faq1_q">هل أحتاج خبرة برمجية؟</summary>
+          <div class="mkt-faq-answer" data-i18n="dc_faq1_a">لا. تصف ما تريد بلغتك الطبيعية، والمساعد يتولى بناء سير العمل والتحقق منه.</div>
+        </details>
+        <details>
+          <summary data-i18n="dc_faq2_q">أين تُحفظ مفاتيحي؟</summary>
+          <div class="mkt-faq-answer" data-i18n="dc_faq2_a">تُحفظ مشفّرة بـ AES-256-GCM، وتُفك فقط لحظة تشغيل الأتمتة للاتصال بالخدمة التي حددتها.</div>
+        </details>
+        <details>
+          <summary data-i18n="dc_faq3_q">هل أستطيع البدء من قالب جاهز؟</summary>
+          <div class="mkt-faq-answer" data-i18n="dc_faq3_a">نعم. تصفّح مكتبة القوالب واختر ما يناسبك، ثم عدّله بالمحادثة. <a href="/templates">افتح القوالب</a>.</div>
+        </details>
+        <details>
+          <summary data-i18n="dc_faq4_q">كيف أعرف أن أتمتتي تعمل؟</summary>
+          <div class="mkt-faq-answer" data-i18n="dc_faq4_a">تعرض لوحة النشاط كل تشغيل ونتيجته، وتصلك تنبيهات فورية عند أي فشل. <a href="/app">افتح الاستوديو</a>.</div>
+        </details>
+      </div>
+    </section>
+
+    <footer class="mkt-footer">
+      <span class="mkt-footer-brand">Flowforge</span>
+      <div class="mkt-footer-links">
+        <a href="/" data-i18n="foot_home">الرئيسية</a>
+        <a href="mailto:support@flowforge.app" data-i18n="foot_contact">تواصل</a>
+      </div>
+    </footer>
+
+    <script src="shared.js?v=20"></script>
+    <script>
+      const T = {
+        ar: {
+          nav_features: "المزايا",
+          nav_how: "كيف يعمل",
+          nav_pricing: "الأسعار",
+          nav_login: "تسجيل الدخول",
+          nav_signup: "ابدأ مجانًا",
+          foot_home: "الرئيسية",
+          foot_pricing: "الأسعار",
+          foot_contact: "تواصل",
+          dc_eyebrow: "دليل البدء",
+          dc_title: "ابدأ مع Flowforge",
+          dc_sub: "كل ما تحتاج معرفته لبناء أول أتمتة لك — من الفكرة إلى التشغيل التلقائي.",
+          dc_cta_app: "افتح الاستوديو",
+          dc_cta_tpl: "تصفّح القوالب",
+          dc_what_h: "ما هو Flowforge؟",
+          dc_what_p1: "Flowforge أداة أتمتة تبنيها بالمحادثة. بدل أن تربط الخطوات يدويًا، تصف ما تريد بلغتك الطبيعية — والذكاء الاصطناعي يبني سير العمل الحقيقي ويشغّله نيابة عنك.",
+          dc_what_p2: "مثال: «كل صباح الساعة ٨، أرسل لي سعر البيتكوين الحالي على تيليجرام.» هذا كل ما تحتاج كتابته. Flowforge يحوّل الجملة إلى أتمتة تعمل بمواعيدها.",
+          dc_how_h: "كيف يعمل",
+          dc_how_sub: "ثلاث خطوات من الفكرة إلى أتمتة تعمل تلقائيًا.",
+          dc_step1_t: "اوصف ما تريد",
+          dc_step1_d: "اكتب طلبك في الاستوديو بالعربية أو الإنجليزية. كن واضحًا في المُحفّز (متى يعمل) والنتيجة (ماذا يحدث).",
+          dc_step2_t: "اربط حساباتك",
+          dc_step2_d: "يطلب منك المساعد بيانات اعتماد الخدمات اللازمة فقط، واحدة تلو الأخرى. تُحفظ مشفّرة وتبقى لاستخداماتك القادمة.",
+          dc_step3_t: "شغّلها وراقبها",
+          dc_step3_d: "تعمل الأتمتة وفق جدولها. تابع كل تشغيل من لوحة النشاط، وتصلك تنبيهات عند أي خلل.",
+          dc_conn_h: "ربط حساباتك",
+          dc_conn_p1: "عندما تحتاج أتمتتك خدمة خارجية (مثل تيليجرام أو نموذج ذكاء اصطناعي)، يطلب منك المساعد بيانات الاعتماد المناسبة في وقتها فقط.",
+          dc_conn_p2: "تُشفَّر كل بيانات الاعتماد بـ AES-256-GCM قبل تخزينها، ولا يراها المساعد الذكي بصيغتها الخام أبدًا. تُفك فقط لحظة تشغيل الأتمتة للاتصال بالخدمة.",
+          dc_conn_p3: "يمكنك مراجعة اتصالاتك أو سحب أي منها في أي وقت من صفحة الاتصالات داخل التطبيق.",
+          dc_first_h: "أول أتمتة لك",
+          dc_first_sub: "مثال عملي: سعر البيتكوين اليومي على تيليجرام.",
+          dc_ex1_t: "اكتب الطلب",
+          dc_ex1_d: "في الاستوديو، اكتب: «كل يوم الساعة ٩ صباحًا، اجلب سعر البيتكوين الحالي وأرسله لي على تيليجرام.»",
+          dc_ex2_t: "اربط تيليجرام",
+          dc_ex2_d: "يطلب منك المساعد توكن بوت تيليجرام ومعرّف المحادثة. تُحفظ هذه القيم مشفّرة.",
+          dc_ex3_t: "راجع وفعّل",
+          dc_ex3_d: "يعرض لك Flowforge مخطط الأتمتة: مُحفّز يومي ← جلب السعر ← إرسال رسالة. فعّلها، وستصلك أول رسالة في الموعد التالي.",
+          dc_faq_h: "أسئلة شائعة",
+          dc_faq1_q: "هل أحتاج خبرة برمجية؟",
+          dc_faq1_a: "لا. تصف ما تريد بلغتك الطبيعية، والمساعد يتولى بناء سير العمل والتحقق منه.",
+          dc_faq2_q: "أين تُحفظ مفاتيحي؟",
+          dc_faq2_a: "تُحفظ مشفّرة بـ AES-256-GCM، وتُفك فقط لحظة تشغيل الأتمتة للاتصال بالخدمة التي حددتها.",
+          dc_faq3_q: "هل أستطيع البدء من قالب جاهز؟",
+          dc_faq3_a: "نعم. تصفّح مكتبة القوالب واختر ما يناسبك، ثم عدّله بالمحادثة.",
+          dc_faq4_q: "كيف أعرف أن أتمتتي تعمل؟",
+          dc_faq4_a: "تعرض لوحة النشاط كل تشغيل ونتيجته، وتصلك تنبيهات فورية عند أي فشل.",
+        },
+        en: {
+          nav_features: "Features",
+          nav_how: "How it works",
+          nav_pricing: "Pricing",
+          nav_login: "Sign in",
+          nav_signup: "Start free",
+          foot_home: "Home",
+          foot_pricing: "Pricing",
+          foot_contact: "Contact",
+          dc_eyebrow: "Getting started",
+          dc_title: "Get started with Flowforge",
+          dc_sub: "Everything you need to build your first automation — from idea to running on autopilot.",
+          dc_cta_app: "Open the Studio",
+          dc_cta_tpl: "Browse templates",
+          dc_what_h: "What is Flowforge?",
+          dc_what_p1: "Flowforge is an automation tool you build by chatting. Instead of wiring steps by hand, you describe what you want in plain language — and the AI builds the real workflow and runs it for you.",
+          dc_what_p2: "Example: “Every morning at 8, send me the current Bitcoin price on Telegram.” That's all you need to type. Flowforge turns the sentence into an automation that runs on schedule.",
+          dc_how_h: "How it works",
+          dc_how_sub: "Three steps from idea to an automation that runs on its own.",
+          dc_step1_t: "Describe what you want",
+          dc_step1_d: "Type your request in the Studio in Arabic or English. Be clear about the trigger (when it runs) and the result (what happens).",
+          dc_step2_t: "Connect your accounts",
+          dc_step2_d: "The assistant asks only for the credentials it needs, one at a time. They're stored encrypted and reused for future builds.",
+          dc_step3_t: "Run it and watch it",
+          dc_step3_d: "The automation runs on its schedule. Track every run from the activity dashboard, and get alerts if anything breaks.",
+          dc_conn_h: "Connecting accounts",
+          dc_conn_p1: "When your automation needs an external service (like Telegram or an AI model), the assistant asks you for the right credentials only at that moment.",
+          dc_conn_p2: "Every credential is encrypted with AES-256-GCM before storage, and the AI never sees the raw values. They're decrypted only at run time to connect to the service.",
+          dc_conn_p3: "You can review your connections or revoke any of them at any time from the Connections page inside the app.",
+          dc_first_h: "Your first automation",
+          dc_first_sub: "A worked example: daily Bitcoin price to Telegram.",
+          dc_ex1_t: "Write the request",
+          dc_ex1_d: "In the Studio, type: “Every day at 9am, fetch the current Bitcoin price and send it to me on Telegram.”",
+          dc_ex2_t: "Connect Telegram",
+          dc_ex2_d: "The assistant asks for your Telegram bot token and chat ID. These values are stored encrypted.",
+          dc_ex3_t: "Review and enable",
+          dc_ex3_d: "Flowforge shows you the automation graph: daily trigger → fetch price → send message. Enable it, and your first message arrives at the next scheduled time.",
+          dc_faq_h: "Frequently asked",
+          dc_faq1_q: "Do I need to code?",
+          dc_faq1_a: "No. You describe what you want in plain language, and the assistant builds and validates the workflow.",
+          dc_faq2_q: "Where are my keys stored?",
+          dc_faq2_a: "They're stored encrypted with AES-256-GCM, and decrypted only at run time to connect to the service you specified.",
+          dc_faq3_q: "Can I start from a ready-made template?",
+          dc_faq3_a: "Yes. Browse the template library, pick one that fits, then tweak it by chatting.",
+          dc_faq4_q: "How do I know my automation is working?",
+          dc_faq4_a: "The activity dashboard shows every run and its result, and you get instant alerts on any failure.",
+        },
+      }[FF.lang];
+      FF.applyTranslations(T);
+      FF.bindLangToggle();
+    </script>
+  </body>
+</html>

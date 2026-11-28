@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge — Automation Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>"
+    />
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body>
+    <!-- Reusable SVG icon symbols -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></symbol>
+        <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M12 3v18"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+        <symbol id="i-bitcoin" viewBox="0 0 24 24"><path d="M11.77 19.09c4.92.87 6.14-6.02 1.21-6.89m-1.21 6.89L5.86 18.05m5.91 1.04-.35 1.97m1.56-8.86c4.92.87 6.14-6.03 1.22-6.9m-1.22 6.9-3.94-.7m5.16-6.2L8.29 4.26m5.91 1.04.35-1.97M7.48 20.36 10.6 2.64"/></symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M12 2v2M4.93 5.93l1.41 1.41M2 13h2M20 13h2M15.95 9.55A4.5 4.5 0 1 0 8.5 12.5"/><path d="M13 22H7a4 4 0 0 1 0-8 5 5 0 0 1 9.7-1.3A4 4 0 1 1 18 22h-1"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+        <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.13 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0Z"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></symbol>
+        <symbol id="i-power" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+        <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></symbol>
+      </defs>
+    </svg>
+
+    <div class="app">
+      <!-- ───────────────── Sidebar ───────────────── -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark"><svg class="ico"><use href="#i-bolt"/></svg></div>
+          <div class="brand-text">
+            <span class="brand-name">Flowforge</span>
+            <span class="brand-tag" data-i18n="brand_tag">Automation Studio</span>
+          </div>
+        </div>
+
+        <button class="btn-new" id="reset">
+          <svg class="ico"><use href="#i-plus"/></svg>
+          <span data-i18n="new_automation">New automation</span>
+        </button>
+
+        <div class="side-block">
+          <a class="side-item active" href="/app" style="text-decoration:none">
+            <svg class="ico"><use href="#i-bolt"/></svg>
+            <span data-i18n="studio">Studio</span>
+          </a>
+          <a class="side-item" href="/dashboard" style="text-decoration:none">
+            <svg class="ico"><use href="#i-activity"/></svg>
+            <span data-i18n="dashboard">Activity</span>
+          </a>
+          <a class="side-item" href="/templates" style="text-decoration:none">
+            <svg class="ico"><use href="#i-grid"/></svg>
+            <span data-i18n="templates">Templates</span>
+          </a>
+          <a class="side-item" href="/connections.html" style="text-decoration:none">
+            <svg class="ico"><use href="#i-link"/></svg>
+            <span data-i18n="connections">Connections</span>
+          </a>
+          <a class="side-item" href="/settings.html" style="text-decoration:none">
+            <svg class="ico"><use href="#i-settings"/></svg>
+            <span data-i18n="settings">Settings</span>
+          </a>
+        </div>
+
+        <div class="side-block">
+          <span class="side-label" data-i18n="my_automations">My automations</span>
+          <input class="flow-search" id="flowSearch" type="search" data-i18n-placeholder="search_flows" placeholder="Search…" />
+          <div class="my-flows" id="myFlows">
+            <div class="flow-empty" data-i18n="no_flows">No automations yet. Describe one to get started.</div>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <span class="side-label" data-i18n="popular">Popular use cases</span>
+          <button class="side-item"
+            data-prompt-en="Every weekday at 9am, fetch the top 5 Hacker News stories and email them to me."
+            data-prompt-ar="كل يوم عمل الساعة 9 صباحًا، اجلب أفضل 5 قصص من Hacker News وأرسلها إلى بريدي الإلكتروني.">
+            <svg class="ico"><use href="#i-newspaper"/></svg>
+            <span data-i18n="side1">Daily news digest by email</span>
+          </button>
+          <button class="side-item"
+            data-prompt-en="When a new row is added to a Google Sheet, send me a Slack message with the details."
+            data-prompt-ar="عند إضافة صف جديد إلى Google Sheet، أرسل لي رسالة في Slack تحتوي على التفاصيل.">
+            <svg class="ico"><use href="#i-table"/></svg>
+            <span data-i18n="side2">Google Sheet → Slack alert</span>
+          </button>
+          <button class="side-item"
+            data-prompt-en="Every Monday at 8am, create a weekly summary report and save it to a Google Sheet."
+            data-prompt-ar="كل يوم اثنين الساعة 8 صباحًا، أنشئ تقريرًا أسبوعيًا واحفظه في Google Sheet.">
+            <svg class="ico"><use href="#i-calendar"/></svg>
+            <span data-i18n="side3">Weekly report generator</span>
+          </button>
+          <button class="side-item"
+            data-prompt-en="When I receive an email with an attachment, save the attachment to Google Drive automatically."
+            data-prompt-ar="عندما أتلقى بريدًا إلكترونيًا يحتوي على مرفق، احفظ المرفق في Google Drive تلقائيًا.">
+            <svg class="ico"><use href="#i-paperclip"/></svg>
+            <span data-i18n="side4">Auto-save email attachments</span>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <!-- Usage meter (Phase 2): plan + monthly runs progress -->
+          <div class="usage-meter" id="usageMeter" hidden>
+            <div class="usage-meter-head">
+              <span class="usage-plan-badge" id="usagePlanBadge">…</span>
+            </div>
+            <div class="usage-meter-label">
+              <span data-i18n="runs_this_month">Runs this month</span>
+              <span id="usageRunsLabel">…</span>
+            </div>
+            <div class="usage-meter-bar"><div class="usage-meter-fill" id="usageBar"></div></div>
+          </div>
+          <span class="status-pill">
+            <span class="status-dot"></span> <span data-i18n="status_connected">Online</span>
+          </span>
+          <div class="user-box">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span class="user-email" id="userEmail">…</span>
+            <button class="logout-btn" id="logout" title="Log out">
+              <svg class="ico"><use href="#i-logout"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ───────────────── Main ───────────────── -->
+      <main class="main">
+        <header class="topbar">
+          <button class="topbar-menu" id="menuBtn" aria-label="Open menu">
+            <svg class="ico"><use href="#i-menu"/></svg>
+          </button>
+          <div>
+            <h1 class="topbar-title" data-i18n="topbar_title">Automation Studio</h1>
+            <p class="topbar-sub" data-i18n="topbar_sub">Describe what you want — we build the workflow for you.</p>
+          </div>
+          <div class="topbar-right">
+            <button class="cmdk-hint" id="cmdkHint" type="button" title="Quick search">
+              <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <span data-i18n="search_anything">Search</span>
+              <kbd>⌘K</kbd>
+            </button>
+            <button class="status-chip" id="statusChip" type="button" title="System status">
+              <span class="status-chip-dot"></span>
+              <span class="status-chip-label" data-i18n="all_systems">All systems operational</span>
+            </button>
+            <div class="bell-wrap">
+              <button class="bell-btn" id="bellBtn" title="Notifications" aria-label="Notifications">
+                <svg class="ico" style="width:16px;height:16px"><use href="#i-bell"/></svg>
+                <span class="bell-count" id="bellCount" hidden>0</span>
+              </button>
+              <div class="bell-panel" id="bellPanel" hidden>
+                <div class="bell-panel-head">
+                  <span class="bell-panel-title" data-i18n="notifications">Notifications</span>
+                  <button class="bell-mark-all" id="markAllRead" data-i18n="mark_all_read">Mark all read</button>
+                </div>
+                <div id="bellList"><div class="bell-empty" data-i18n="no_notifs">No notifications.</div></div>
+              </div>
+            </div>
+            <button class="lang-toggle" id="langToggle" title="Language">
+              <svg class="ico"><use href="#i-globe"/></svg>
+              <span id="langLabel">عربي</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="chat" id="chat">
+          <div class="hero" id="hero">
+            <div class="hero-eyebrow">
+              <span class="hero-eyebrow-dot"></span>
+              <span data-i18n="hero_eyebrow_label">AI-built automations · ready in minutes</span>
+            </div>
+            <div class="hero-mark"><svg class="ico"><use href="#i-bolt"/></svg></div>
+            <h2 class="hero-title" data-i18n="hero_title">What would you like to automate?</h2>
+            <p class="hero-sub" data-i18n="hero_sub">
+              Tell us a task in plain language. We'll design, validate, and deploy a
+              ready-to-run automation — no technical setup required.
+            </p>
+            <ol class="hero-steps" aria-label="How it works">
+              <li class="hero-step"><span class="hero-step-num">1</span><span class="hero-step-text" data-i18n="hs1">Describe it</span></li>
+              <li class="hero-step-arrow" aria-hidden="true">→</li>
+              <li class="hero-step"><span class="hero-step-num">2</span><span class="hero-step-text" data-i18n="hs2">AI builds it</span></li>
+              <li class="hero-step-arrow" aria-hidden="true">→</li>
+              <li class="hero-step"><span class="hero-step-num">3</span><span class="hero-step-text" data-i18n="hs3">You activate</span></li>
+            </ol>
+            <div class="cards">
+              <button class="card"
+                data-prompt-en="Make a workflow that fetches the current Bitcoin price from a public API when I run it, so I can see the result."
+                data-prompt-ar="أنشئ سير عمل يجلب سعر البيتكوين الحالي من واجهة برمجية عامة عند تشغيله، حتى أرى النتيجة.">
+                <span class="card-icon"><svg class="ico"><use href="#i-bitcoin"/></svg></span>
+                <span class="card-title" data-i18n="card1_title">Track Bitcoin price</span>
+                <span class="card-desc" data-i18n="card1_desc">Pull live crypto prices on demand</span>
+              </button>
+              <button class="card"
+                data-prompt-en="Every morning at 8am, get the weather for my city and email it to me."
+                data-prompt-ar="كل صباح الساعة 8 صباحًا، اجلب حالة الطقس لمدينتي وأرسلها إلى بريدي الإلكتروني.">
+                <span class="card-icon"><svg class="ico"><use href="#i-cloud"/></svg></span>
+                <span class="card-title" data-i18n="card2_title">Daily weather email</span>
+                <span class="card-desc" data-i18n="card2_desc">A morning briefing in your inbox</span>
+              </button>
+              <button class="card"
+                data-prompt-en="When someone fills out my contact form, add them to a Google Sheet and notify me."
+                data-prompt-ar="عندما يملأ شخص ما نموذج التواصل الخاص بي، أضِفه إلى Google Sheet وأبلغني.">
+                <span class="card-icon"><svg class="ico"><use href="#i-file"/></svg></span>
+                <span class="card-title" data-i18n="card3_title">Capture form leads</span>
+                <span class="card-desc" data-i18n="card3_desc">Form → spreadsheet → notification</span>
+              </button>
+              <button class="card"
+                data-prompt-en="Summarize new emails labeled 'Important' with AI and post the summary to Slack."
+                data-prompt-ar="لخّص الرسائل الجديدة المصنّفة 'مهم' باستخدام الذكاء الاصطناعي وانشر الملخص في Slack.">
+                <span class="card-icon"><svg class="ico"><use href="#i-sparkles"/></svg></span>
+                <span class="card-title" data-i18n="card4_title">AI email summaries</span>
+                <span class="card-desc" data-i18n="card4_desc">Auto-summarize and route messages</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <form class="composer" id="composer">
+          <div class="composer-box">
+            <textarea id="input" rows="1"
+              data-i18n-placeholder="placeholder"
+              placeholder="Describe the automation you want to build…"></textarea>
+            <button type="button" id="voiceBtn" class="composer-icon-btn" aria-label="Dictate" hidden title="Dictate">
+              <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <button type="submit" id="send" aria-label="Send">
+              <svg class="ico"><use href="#i-send"/></svg>
+            </button>
+          </div>
+          <div class="composer-footer">
+            <p class="composer-hint" data-i18n="composer_hint">
+              Flowforge builds real n8n workflows · Enter to send, Shift+Enter for a new line
+            </p>
+            <button type="button" class="composer-cmdk" id="composerCmdK" title="Command palette">
+              <span class="kbd">⌘</span><span class="kbd">K</span>
+              <span data-i18n="composer_cmdk">Commands</span>
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <!-- Automation detail panel (wide modal, fully inside Flowforge) -->
+    <div class="modal-backdrop wide" id="autoModal" hidden>
+      <div class="modal wide-modal">
+        <button class="modal-close" id="autoModalClose"><svg class="ico"><use href="#i-x"/></svg></button>
+
+        <div class="auto-header">
+          <div class="auto-title-row">
+            <h2 class="modal-title" id="autoModalTitle">Automation</h2>
+            <button type="button" class="icon-btn" id="autoRename" title="Rename">
+              <svg class="ico"><use href="#i-edit"/></svg>
+            </button>
+          </div>
+          <span class="pill" id="autoStatusPill">…</span>
+        </div>
+
+        <div class="auto-meta">
+          <div class="meta-row"><span class="meta-k" data-i18n="steps">Steps</span><span class="meta-v" id="autoSteps">…</span></div>
+          <div class="meta-row"><span class="meta-k" data-i18n="created">Created</span><span class="meta-v" id="autoCreated">…</span></div>
+        </div>
+
+        <div class="auto-tags" id="autoTags">
+          <span class="auto-tags-label" data-i18n="tags">Tags</span>
+          <div class="auto-tags-row" id="autoTagsRow"></div>
+          <input class="auto-tags-input" id="autoTagsInput" type="text" data-i18n-placeholder="add_tag_placeholder" placeholder="Add a tag and press Enter…" />
+        </div>
+
+        <div class="auth-error" id="autoError"></div>
+
+        <!-- Tabs: Steps | Runs -->
+        <div class="tabs">
+          <button class="tab active" data-tab="steps" data-i18n="tab_steps">Steps</button>
+          <button class="tab" data-tab="runs" data-i18n="tab_runs">Run history</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-steps">
+          <div class="fg-view-toggle">
+            <button class="fg-view-btn active" type="button" data-view="graph" data-i18n="view_graph">Graph</button>
+            <button class="fg-view-btn" type="button" data-view="list" data-i18n="view_list">List</button>
+          </div>
+          <div class="flow-graph" id="flowGraph">
+            <div class="flow-empty-state" data-i18n="loading_steps">Loading the automation…</div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-runs">
+          <div class="runs-list" id="runsList">
+            <div class="flow-empty-state" data-i18n="loading_runs">Loading runs…</div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary danger" id="autoDelete">
+            <svg class="ico"><use href="#i-trash"/></svg>
+            <span data-i18n="delete">Delete</span>
+          </button>
+          <button type="button" class="btn-secondary" id="autoRun">
+            <svg class="ico"><use href="#i-play"/></svg>
+            <span data-i18n="run_once">Run once</span>
+          </button>
+          <button type="button" class="auth-submit" id="autoToggle">
+            <svg class="ico"><use href="#i-power"/></svg>
+            <span id="autoToggleLabel">…</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── First-signup onboarding modal ──────────────────────── -->
+    <div class="onb-back" id="onbBack" hidden>
+      <div class="onb-card">
+        <div class="onb-eyebrow" id="onbEyebrow">Welcome</div>
+        <h2 class="onb-title" id="onbTitle">What do you want to automate first?</h2>
+        <p class="onb-sub" id="onbSub">Pick one and we'll build it together. You can change it anytime.</p>
+        <div class="onb-choices" id="onbChoices"></div>
+        <button class="onb-skip" id="onbSkip">Skip for now</button>
+      </div>
+    </div>
+
+    <script src="shared.js?v=20"></script>
+    <script src="toast.js?v=20"></script>
+    <script src="tour.js?v=20"></script>
+    <script src="app.js?v=20"></script>
+  </body>
+</html>

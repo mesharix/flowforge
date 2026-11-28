@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge — 500</title>
+    <meta name="description" content="حدث خطأ ما من جهتنا." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>"
+    />
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body class="mkt">
+    <nav class="mkt-nav">
+      <a class="mkt-nav-brand" href="/">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor"/></svg>
+        </div>
+        <span class="mkt-nav-name">Flowforge</span>
+      </a>
+      <div class="mkt-nav-links">
+        <button id="langToggle" class="mkt-nav-link" style="background:transparent;border:none;cursor:pointer;font-family:inherit">
+          <span id="langLabel">EN</span>
+        </button>
+        <a class="mkt-nav-cta" href="/login.html?mode=signup" data-i18n="nav_signup">ابدأ مجانًا</a>
+      </div>
+    </nav>
+
+    <section class="mkt-error">
+      <div class="mkt-error-code">500</div>
+      <h1 class="mkt-error-title" data-i18n="e500_title">حدث خطأ ما من جهتنا</h1>
+      <p class="mkt-error-sub" data-i18n="e500_sub">واجهنا مشكلة غير متوقعة. حاول مرة أخرى بعد لحظات، وإن استمر الأمر فراسلنا.</p>
+      <div class="mkt-hero-ctas">
+        <button class="mkt-btn-primary" id="retryBtn" data-i18n="e_retry">حاول مرة أخرى</button>
+        <a class="mkt-btn-ghost" href="/" data-i18n="e_home">العودة إلى الرئيسية</a>
+      </div>
+    </section>
+
+    <footer class="mkt-footer">
+      <span class="mkt-footer-brand">Flowforge</span>
+      <div class="mkt-footer-links">
+        <a href="/" data-i18n="foot_home">الرئيسية</a>
+        <a href="/login.html" data-i18n="foot_login">دخول</a>
+        <a href="mailto:support@flowforge.app" data-i18n="foot_contact">تواصل</a>
+      </div>
+    </footer>
+
+    <script src="shared.js?v=20"></script>
+    <script>
+      const T = {
+        ar: {
+          nav_pricing: "الأسعار",
+          nav_signup: "ابدأ مجانًا",
+          foot_home: "الرئيسية",
+          foot_login: "دخول",
+          foot_contact: "تواصل",
+          e500_title: "حدث خطأ ما من جهتنا",
+          e500_sub: "واجهنا مشكلة غير متوقعة. حاول مرة أخرى بعد لحظات، وإن استمر الأمر فراسلنا.",
+          e_retry: "حاول مرة أخرى",
+          e_home: "العودة إلى الرئيسية",
+        },
+        en: {
+          nav_pricing: "Pricing",
+          nav_signup: "Start free",
+          foot_home: "Home",
+          foot_login: "Sign in",
+          foot_contact: "Contact",
+          e500_title: "Something went wrong",
+          e500_sub: "We hit an unexpected problem. Try again in a moment, and if it persists, get in touch.",
+          e_retry: "Try again",
+          e_home: "Back to home",
+        },
+      }[FF.lang];
+      FF.applyTranslations(T);
+      FF.bindLangToggle();
+
+      document.getElementById("retryBtn").addEventListener("click", () => location.reload());
+    </script>
+  </body>
+</html>

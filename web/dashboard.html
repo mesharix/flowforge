@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge — Activity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>" />
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+        <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      </defs>
+    </svg>
+
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark"><svg class="ico"><use href="#i-bolt"/></svg></div>
+          <div class="brand-text">
+            <span class="brand-name">Flowforge</span>
+            <span class="brand-tag" data-i18n="brand_tag">Automation Studio</span>
+          </div>
+        </div>
+        <a class="btn-new" href="/app" style="text-decoration:none">
+          <svg class="ico"><use href="#i-arrow-left"/></svg>
+          <span data-i18n="back_to_studio">Back to Studio</span>
+        </a>
+        <div class="side-section">
+          <a class="side-item" href="/app" style="text-decoration:none"><svg class="ico"><use href="#i-bolt"/></svg><span data-i18n="studio">Studio</span></a>
+          <a class="side-item active" href="/dashboard" style="text-decoration:none"><svg class="ico"><use href="#i-activity"/></svg><span data-i18n="dashboard">Activity</span></a>
+          <a class="side-item" href="/templates" style="text-decoration:none"><svg class="ico"><use href="#i-grid"/></svg><span data-i18n="templates">Templates</span></a>
+          <a class="side-item" href="/connections.html" style="text-decoration:none"><svg class="ico"><use href="#i-link"/></svg><span data-i18n="connections">Connections</span></a>
+          <a class="side-item" href="/settings.html" style="text-decoration:none"><svg class="ico"><use href="#i-settings"/></svg><span data-i18n="settings">Settings</span></a>
+        </div>
+        <div class="sidebar-footer">
+          <div class="user-box">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span class="user-email" id="userEmail">…</span>
+            <button class="logout-btn" id="logout" title="Log out"><svg class="ico"><use href="#i-logout"/></svg></button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="topbar-menu" id="menuBtn" aria-label="Open menu">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="topbar-title" data-i18n="dash_title">Activity</h1>
+            <p class="topbar-sub" data-i18n="dash_sub">How your automations are doing across all runs.</p>
+          </div>
+        </header>
+        <section class="chat" style="overflow-y:auto">
+          <div class="conn-wrap">
+            <div id="dashInsights" class="dash-insights" hidden></div>
+            <div class="dash-stats" id="dashStats"></div>
+            <div class="dash-card" style="margin-top:18px">
+              <h3 class="settings-h" data-i18n="recent_runs">Recent runs</h3>
+              <div id="recentRuns"><div class="flow-empty-state" data-i18n="loading">Loading…</div></div>
+            </div>
+            <div class="dash-card" style="margin-top:18px">
+              <h3 class="settings-h" data-i18n="top_failing">Top failing automations</h3>
+              <div id="topFailing"><div class="flow-empty-state" data-i18n="none">None — everything's healthy.</div></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="shared.js?v=20"></script>
+    <script src="toast.js?v=20"></script>
+    <script src="dashboard.js?v=20"></script>
+  </body>
+</html>

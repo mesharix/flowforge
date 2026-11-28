@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge — Sign in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor"/></svg>
+        </div>
+        <span class="auth-title">Flowforge</span>
+      </div>
+
+      <h1 class="auth-heading" id="heading">Welcome back</h1>
+      <p class="auth-sub" id="subheading">Sign in to build and manage your automations.</p>
+
+      <form id="authForm" class="auth-form">
+        <label class="auth-label" for="email" id="lblEmail">Email</label>
+        <input class="auth-input" type="email" id="email" autocomplete="email" required />
+
+        <label class="auth-label" for="password" id="lblPassword">Password</label>
+        <input class="auth-input" type="password" id="password" autocomplete="current-password" required />
+
+        <div class="auth-error" id="error"></div>
+
+        <button class="auth-submit" type="submit" id="submitBtn">Sign in</button>
+      </form>
+
+      <p class="auth-switch">
+        <span id="switchText">New here?</span>
+        <a href="#" id="switchLink">Create an account</a>
+      </p>
+      <p class="auth-switch" style="margin-top: 4px">
+        <a href="/forgot" id="forgotLink" style="color: var(--text-muted)">Forgot password?</a>
+      </p>
+    </div>
+
+    <script src="login.js?v=20"></script>
+  </body>
+</html>

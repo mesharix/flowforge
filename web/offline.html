@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge — Offline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>" />
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body class="mkt">
+    <div class="mkt-error">
+      <div class="mkt-error-code" style="font-size:64px" id="code">···</div>
+      <h1 class="mkt-error-title" id="title">You're offline</h1>
+      <p class="mkt-error-sub" id="sub">Flowforge needs a connection to build and run automations. Check your network and try again.</p>
+      <div class="mkt-hero-ctas">
+        <button class="mkt-btn-primary" id="retry">Retry</button>
+        <a class="mkt-btn-ghost" href="/app" id="home">Open the app</a>
+      </div>
+    </div>
+    <script src="shared.js?v=20"></script>
+    <script>
+      const ar = FF.lang === "ar";
+      document.documentElement.lang = FF.lang;
+      document.documentElement.dir = ar ? "rtl" : "ltr";
+      if (ar) {
+        document.getElementById("title").textContent = "أنت غير متصل بالإنترنت";
+        document.getElementById("sub").textContent = "يحتاج Flowforge إلى اتصال لبناء الأتمتة وتشغيلها. تحقّق من شبكتك وحاول مرة أخرى.";
+        document.getElementById("retry").textContent = "إعادة المحاولة";
+        document.getElementById("home").textContent = "افتح التطبيق";
+      }
+      document.getElementById("retry").addEventListener("click", () => location.reload());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Flowforge — Automation Studio",
+  "short_name": "Flowforge",
+  "description": "Describe an automation in plain language and AI builds it for you.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f1729",
+  "theme_color": "#6366f1",
+  "lang": "ar",
+  "dir": "auto",
+  "icons": [
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "maskable" }
+  ]
+}

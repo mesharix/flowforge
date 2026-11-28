@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge — Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>" />
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+      </defs>
+    </svg>
+
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark"><svg class="ico"><use href="#i-bolt"/></svg></div>
+          <div class="brand-text">
+            <span class="brand-name">Flowforge</span>
+            <span class="brand-tag" data-i18n="brand_tag">Automation Studio</span>
+          </div>
+        </div>
+
+        <a class="btn-new" href="/app" style="text-decoration:none">
+          <svg class="ico"><use href="#i-arrow-left"/></svg>
+          <span data-i18n="back_to_studio">Back to Studio</span>
+        </a>
+
+        <div class="side-section">
+          <span class="side-label" data-i18n="nav">Navigation</span>
+          <a class="side-item" href="/app" style="text-decoration:none">
+            <svg class="ico"><use href="#i-bolt"/></svg>
+            <span data-i18n="studio">Studio</span>
+          </a>
+          <a class="side-item active" href="/settings.html" style="text-decoration:none">
+            <svg class="ico"><use href="#i-settings"/></svg>
+            <span data-i18n="settings">Settings</span>
+          </a>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="user-box">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span class="user-email" id="userEmail">…</span>
+            <button class="logout-btn" id="logout" title="Log out">
+              <svg class="ico"><use href="#i-logout"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="topbar-menu" id="menuBtn" aria-label="Open menu">
+            <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="topbar-title" data-i18n="settings_title">Settings</h1>
+            <p class="topbar-sub" data-i18n="settings_sub">Manage your account, language, and plan.</p>
+          </div>
+        </header>
+
+        <section class="chat" style="overflow-y:auto">
+          <div class="settings-wrap">
+            <!-- Email verification banner (shown only when not verified) -->
+            <div class="verify-banner" id="verifyBanner" hidden>
+              <div class="verify-banner-text">
+                <strong data-i18n="verify_title">Verify your email</strong>
+                <span data-i18n="verify_sub">Confirm your email address to secure your account.</span>
+              </div>
+              <button class="btn-secondary" id="resendVerify" type="button" data-i18n="resend_verify">Resend link</button>
+            </div>
+
+            <!-- Account -->
+            <div class="settings-card">
+              <h3 class="settings-h" data-i18n="account">Account</h3>
+              <div class="meta-row"><span class="meta-k" data-i18n="email">Email</span><span class="meta-v" id="sEmail">…</span></div>
+              <div class="meta-row"><span class="meta-k" data-i18n="email_status">Email status</span><span class="meta-v" id="sVerified">…</span></div>
+              <div class="meta-row"><span class="meta-k" data-i18n="plan">Plan</span><span class="meta-v" id="sPlan">…</span></div>
+              <div class="meta-row"><span class="meta-k" data-i18n="member_since">Member since</span><span class="meta-v" id="sCreated">…</span></div>
+            </div>
+
+            <!-- Conversation -->
+            <div class="settings-card">
+              <h3 class="settings-h" data-i18n="conversation">Conversation</h3>
+              <p class="settings-p" data-i18n="conversation_desc">Your AI conversation is saved across sessions. Reset it any time to start fresh.</p>
+              <button type="button" class="btn-secondary" id="resetChatBtn" data-i18n="reset_conversation">Reset conversation</button>
+              <div class="auth-success" id="resetChatMsg"></div>
+            </div>
+
+            <!-- Change password -->
+            <div class="settings-card">
+              <h3 class="settings-h" data-i18n="change_password">Change password</h3>
+              <form id="passwordForm" class="settings-form">
+                <label class="auth-label" data-i18n="current_pw">Current password</label>
+                <input class="auth-input" type="password" name="current" autocomplete="current-password" required />
+                <label class="auth-label" data-i18n="new_pw">New password (at least 8 characters)</label>
+                <input class="auth-input" type="password" name="next" autocomplete="new-password" required minlength="8" />
+                <div class="auth-error" id="pwError"></div>
+                <div class="auth-success" id="pwSuccess"></div>
+                <button type="submit" class="auth-submit" data-i18n="update_pw">Update password</button>
+              </form>
+            </div>
+
+            <!-- Language -->
+            <div class="settings-card">
+              <h3 class="settings-h" data-i18n="language">Language</h3>
+              <p class="settings-p" data-i18n="lang_desc">Choose the language for the interface. The AI will reply in the same language you write.</p>
+              <div class="lang-choice">
+                <button class="lang-pick" data-lang="en">English</button>
+                <button class="lang-pick" data-lang="ar">العربية</button>
+              </div>
+            </div>
+
+            <!-- Security -->
+            <div class="settings-card">
+              <h3 class="settings-h" data-i18n="security">Security</h3>
+              <p class="settings-p" data-i18n="logout_all_desc">Signed in on a shared or lost device? Sign out everywhere — it ends every active session immediately.</p>
+              <button type="button" class="btn-secondary" id="logoutAllBtn" data-i18n="logout_all">Log out of all devices</button>
+              <div class="settings-divider"></div>
+              <h4 class="settings-danger-h" data-i18n="danger_zone">Danger zone</h4>
+              <p class="settings-p" data-i18n="delete_account_desc">Permanently delete your account, all automations, connections, and history. This cannot be undone.</p>
+              <button type="button" class="btn-secondary danger" id="deleteAccountBtn" data-i18n="delete_account">Delete account</button>
+              <div class="auth-error" id="securityError"></div>
+            </div>
+
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="shared.js?v=20"></script>
+    <script src="toast.js?v=20"></script>
+    <script src="settings.js?v=20"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flowforge — Verify email</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z' fill='%236366f1'/></svg>" />
+    <link rel="stylesheet" href="style.css?v=20" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4.5 13.5H11l-1 8.5 9.5-12H13l1-8Z" fill="currentColor"/></svg>
+        </div>
+        <span class="auth-title">Flowforge</span>
+      </div>
+
+      <h1 class="auth-heading" id="title">Verifying your email…</h1>
+      <p class="auth-sub" id="sub"></p>
+      <div class="auth-error" id="error"></div>
+      <div class="auth-success" id="success"></div>
+
+      <p class="auth-switch">
+        <a href="/app" id="appLink">Open the app</a>
+      </p>
+    </div>
+
+    <script src="shared.js?v=20"></script>
+    <script>
+      const T = FF.lang === "ar"
+        ? {
+            verifying: "جارٍ التحقق من بريدك…",
+            done: "تم تأكيد بريدك بنجاح.",
+            fail: "رابط التحقق غير صالح أو منتهي الصلاحية. سجّل الدخول واطلب رابطًا جديدًا.",
+            missing: "هذا الرابط ناقص. سجّل الدخول واطلب رابط تحقق جديدًا.",
+            app: "افتح التطبيق",
+          }
+        : {
+            verifying: "Verifying your email…",
+            done: "Your email is confirmed. Thank you!",
+            fail: "This verification link is invalid or expired. Sign in and request a new one.",
+            missing: "This link is missing a token. Sign in and request a new verification email.",
+            app: "Open the app",
+          };
+      document.documentElement.lang = FF.lang;
+      document.documentElement.dir = FF.lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("title").textContent = T.verifying;
+      document.getElementById("appLink").textContent = T.app;
+
+      const token = new URLSearchParams(location.search).get("token");
+      (async () => {
+        if (!token) {
+          document.getElementById("title").textContent = "";
+          document.getElementById("error").textContent = T.missing;
+          return;
+        }
+        try {
+          await FF.api("/api/verify-email", { method: "POST", body: { token } });
+          document.getElementById("title").textContent = "";
+          document.getElementById("success").textContent = T.done;
+          setTimeout(() => { location.href = "/app"; }, 1800);
+        } catch (err) {
+          document.getElementById("title").textContent = "";
+          document.getElementById("error").textContent = err.message || T.fail;
+        }
+      })();
+    </script>
+  </body>
+</html>
