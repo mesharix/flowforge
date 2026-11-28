@@ -1,0 +1,105 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-n8n}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-n8n}
+      POSTGRES_DB: ${POSTGRES_DB:-n8n}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-n8n}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: ${POSTGRES_DB:-n8n}
+      DB_POSTGRESDB_USER: ${POSTGRES_USER:-n8n}
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD:-n8n}
+      # SERVER_HOST = your domain or public IP (set in .env). Defaults to localhost.
+      N8N_HOST: ${SERVER_HOST:-localhost}
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://${SERVER_HOST:-localhost}:5678/
+      N8N_PUBLIC_API_DISABLED: "false"
+      # Allow login over plain http (no HTTPS yet). Set back to true once
+      # you put the server behind a domain with TLS.
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: ${TIMEZONE:-UTC}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-4-6}
+      # The app reaches n8n over the internal Docker network.
+      N8N_API_URL: http://n8n:5678
+      N8N_API_KEY: ${N8N_API_KEY}
+      WEBHOOK_SECURITY_MODE: permissive
+      # User accounts: session signing secret + SQLite DB location.
+      APP_SECRET: ${APP_SECRET}
+      DB_PATH: /app/data/flowforge.db
+      SERVER_HOST: ${SERVER_HOST:-localhost}
+      # Public-facing base URL. Used in emails, OAuth callback URLs, and the
+      # LLM provider's HTTP-Referer header. Fall back to the SERVER_HOST IP if
+      # APP_URL isn't set so we never leak "flowforge.app" or "localhost" to
+      # real users on a self-hosted box.
+      APP_URL: ${APP_URL:-http://${SERVER_HOST:-localhost}:3000}
+    volumes:
+      - app_data:/app/data
+      # Mount web/ + server/ live so code edits are picked up by `docker compose
+      # restart app` without rebuilding the image.
+      - ./web:/app/web:ro
+      - ./server:/app/server:ro
+    depends_on:
+      - n8n
+
+  # ── HTTPS reverse proxy (disabled until a domain exists) ──────────────────
+  # To enable: set DOMAIN in .env, point its DNS A-record here, uncomment this
+  # block, then `docker compose up -d caddy`. Caddy auto-provisions a Let's
+  # Encrypt cert. See DEPLOY.md. (A cert cannot be issued for a bare IP.)
+  #
+  # caddy:
+  #   image: caddy:2-alpine
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   environment:
+  #     DOMAIN: ${DOMAIN}
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on:
+  #     - app
+
+volumes:
+  postgres_data:
+  n8n_data:
+  app_data:
+  # caddy_data:
+  # caddy_config:

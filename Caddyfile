@@ -1,0 +1,24 @@
+# Flowforge reverse proxy — automatic HTTPS via Let's Encrypt.
+#
+# To enable (see DEPLOY.md):
+#   1. Point a domain's DNS A-record at this server's IP.
+#   2. Put the domain in .env as DOMAIN=app.example.com
+#   3. Uncomment the `caddy` service in docker-compose.yml
+#   4. docker compose up -d caddy
+#
+# Caddy obtains + renews the TLS certificate automatically. It cannot issue a
+# cert for a bare IP — a domain name is required.
+
+{$DOMAIN} {
+	encode gzip
+	# App (Flowforge) — everything except the n8n engine.
+	reverse_proxy app:3000
+
+	# Security headers appropriate once we're on HTTPS.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}
